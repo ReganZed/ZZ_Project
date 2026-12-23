@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark light"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>手机安全情报平台｜产品需求与技术方案</title>
+<script>try{if(localStorage.getItem('msb-doc-theme')==='light') document.documentElement.dataset.theme='light'}catch(e){}</script>
+<style>:root{color-scheme:dark;--bg:#101011;--panel:#171719;--lift:#1f1f22;--soft:#29292c;--edge:#313134;--line:#28282b;--main:#f6f6f6;--ink:#c6c6ca;--sub:#a1a1a8;--faint:#8c8c94;--mono:'Cascadia Mono',Consolas,monospace;--bar:66px;--side:245px;--pad:clamp(32px,5vw,86px)}
+:root[data-theme=light]{color-scheme:light;--bg:#fff;--panel:#f7f7f8;--lift:#f0f0f1;--soft:#e8e8ea;--edge:#dadade;--line:#e9e9eb;--main:#161618;--ink:#38383f;--sub:#5e5e66;--faint:#6e6e76}
+*{box-sizing:border-box}html{scroll-padding-top:calc(var(--bar) + 20px);scrollbar-color:var(--edge) var(--bg)}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.85 "Segoe UI","Microsoft YaHei UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}::selection,mark{color:var(--bg);background:var(--main)}a,button{color:inherit;text-decoration:none}button,input{font:inherit;background:transparent;border:0;color:inherit}button{cursor:pointer;padding:0}a:hover,button:hover{color:var(--main)}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--main);outline-offset:3px}.defs{width:0;height:0;position:absolute}.ico{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:middle}.skip{position:fixed;top:-100px;z-index:99}.skip:focus{top:12px;left:12px;background:var(--panel)}
+h1,h2,h3,p,ul,ol,figure,pre,blockquote{margin:0}h1,h2,h3,strong,b{color:var(--main);font-weight:600}header{background:var(--bg);position:sticky;top:0;border-bottom:1px solid var(--line);z-index:9}.bar,.layout{max-width:1560px;margin:auto}.bar,.tools,.brand,.iconbtn,#search,.meta,.metrics a span,.eyebrow,.cap,figcaption,.asidetop,nav a,footer,footer a,.searchline,.case,.taskbox,.hub,.pipe,.read div,.demo b{display:flex;align-items:center}.bar{height:var(--bar);padding:0 38px;gap:20px}.brand{gap:11px;color:var(--main);font-size:16px;font-weight:650;letter-spacing:.03em}.brand .ico{width:28px;height:28px;stroke-width:1.65}.crumb{font-size:13px;padding-left:20px;border-left:1px solid var(--edge);line-height:1.25;color:var(--sub)}.tools{margin-left:auto;gap:9px}.iconbtn,#search{color:var(--sub);height:35px;border-radius:7px;gap:10px;font-size:13px}.iconbtn{width:35px;justify-content:center}.iconbtn:hover,#search:hover{color:var(--main);background:var(--lift)}#search{background:var(--panel);border:1px solid var(--edge);padding:0 8px 0 12px;width:233px;margin-right:10px}#search .ico{width:16px}kbd{margin-left:auto;border:1px solid var(--edge);border-radius:4px;padding:1px 5px;color:var(--sub);font:11px/1.55 var(--mono)}#menu,#shut,[data-theme=dark] #theme .ico+svg,[data-theme=light] #theme .ico:first-child{display:none}
+.layout{display:grid;grid-template-columns:var(--side) minmax(0,1fr)}aside{position:sticky;top:calc(var(--bar) + 1px);height:calc(100vh - var(--bar) - 1px);height:calc(100dvh - var(--bar) - 1px);border-right:1px solid var(--line);padding:32px 20px 24px;display:flex;flex-direction:column;overflow:auto}.asidetop,.group{padding-left:17px;color:var(--faint);letter-spacing:.1em;font-size:12px}.asidetop{margin-bottom:12px;justify-content:space-between}.group{margin:23px 0 8px}nav a{gap:14px;padding:8px 16px;border-radius:7px;font-size:14px;margin-bottom:3px;line-height:1.65}nav a span,nav a .ico{width:19px;text-align:center;font:13px var(--mono);color:var(--faint)}nav a:hover{background:var(--panel)}nav a[aria-current]{color:var(--main);font-weight:600;background:var(--soft)}nav a[aria-current] :is(span,.ico){color:inherit}.read{padding:35px 17px 0;margin-top:auto;font-size:12px;color:var(--sub)}.read div{justify-content:space-between}.read output{font:12px var(--mono)}progress{height:3px;display:block;margin:10px 0 0;width:100%;border:0;background:var(--edge);border-radius:4px;overflow:hidden}progress::-webkit-progress-bar{background:var(--edge)}progress::-webkit-progress-value{background:var(--main)}progress::-moz-progress-bar{background:var(--main)}
+main{min-width:0;max-width:1220px;width:100%;margin:0 auto;padding:0 var(--pad)}.hero{display:grid;grid-template-columns:55% 45%;align-items:center;padding:clamp(26px,3.4vw,46px) 0 32px}.intro{position:relative;z-index:1}.eyebrow{color:var(--ink);font-size:13px;gap:11px;letter-spacing:.12em}.eyebrow:before{content:"";width:27px;height:2px;background:var(--main)}h1{font-size:clamp(34px,3.65vw,52px);font-weight:680;letter-spacing:.012em;line-height:1.3;margin:15px 0 17px}.intro p{max-width:32em;color:var(--ink);font-size:16px;line-height:1.9;text-wrap:pretty}.meta{gap:16px;margin-top:22px;color:var(--sub);font-size:12px}.meta time{font:13px var(--mono)}.meta span{border-left:1px solid var(--edge);padding-left:16px;line-height:1.25}.meta b,.tag,.demo em{font:12px/1.5 var(--mono);padding:1px 7px;background:var(--panel);border:1px solid var(--edge);border-radius:5px}.drawing{width:100%;max-height:292px;color:var(--main);display:block}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding:23px 0;border-block:1px solid var(--edge)}.metrics a{padding-left:16%;position:relative}.metrics a:first-child{padding-left:0}.metrics a+a{border-left:1px solid var(--edge)}.metrics a span{font-size:13px;gap:8px;color:var(--sub)}.metrics a:hover span,.metrics a:hover b small{color:var(--main)}.metrics .ico{width:16px;height:16px}.metrics b{display:block;margin-top:6px;white-space:nowrap;font:500 clamp(24px,2.2vw,34px)/1.25 "Segoe UI",Arial,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}.metrics small{font:13px "Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--sub);letter-spacing:0}
+section{overflow-wrap:anywhere}section+section{margin-top:65px;padding-top:48px;border-top:1px solid var(--edge)}h2{font-size:29px;line-height:1.45;margin-bottom:24px;letter-spacing:.012em}#summary{font-size:23px;margin:40px 0 20px}h2 span,h3 span{color:var(--faint);display:inline-block;margin-right:15px;font:500 .78em var(--mono)}h2 span{font-size:21px;vertical-align:2px}h3{font-size:19px;margin:38px 0 16px;line-height:1.6}h2+h3{margin-top:24px}section>p,section>ul,section>ol{margin:18px 0}section ul,section ol{padding-left:1.6em}section li{padding-left:.4em;margin-bottom:10px}section li::marker{color:var(--faint)}section p a,td a,li a{text-decoration:underline;text-decoration-color:var(--faint);text-underline-offset:4px;color:var(--main)}a[target=_blank]:after{content:"↗";font:12px Arial;display:inline-block;margin:0 3px;color:var(--sub)}section a:hover{text-decoration-color:var(--main)}.callout,.scope,blockquote{border-left:2px solid var(--faint);background:var(--panel);padding:16px 20px;border-radius:0 8px 8px 0;font-size:14px}.scope{border:none;color:var(--sub);background:none;padding:0;font-size:13px}blockquote p+p{margin-top:10px}blockquote{padding:24px}blockquote p:first-child{border-bottom:1px solid var(--edge);padding-bottom:14px;margin-bottom:16px}blockquote p:first-child strong{font-size:18px}hr{margin:32px 0;border:0;border-top:1px solid var(--line)}
+.tbl{margin:18px 0 23px;border:1px solid var(--edge);border-radius:10px;overflow:hidden}table{width:100%;border-spacing:0;table-layout:fixed;text-align:left;font-size:14px;line-height:1.8}td,th{vertical-align:top;padding:15px 18px}th{background:var(--lift);font-size:13px;font-weight:550;color:var(--ink);padding-block:12px}td{border-top:1px solid var(--line)}tbody td:first-child{font-weight:500;color:var(--main)}tbody tr:hover{background:var(--panel)}th:first-child{width:22%}.c2 th:first-child{width:24%}.t7 th:first-child,.t12 th:first-child{width:32%}.t11 th:first-child,.t13 th:first-child,.t15 th:first-child{width:18%}.t11 th:nth-child(2),.t13 th:nth-child(2){width:34%}.t14 th:first-child{width:30%}.t14 th:last-child{width:22%}.t16 th:first-child,.t17 th:first-child{width:100px}td .tag{display:inline-block;margin:0 4px 2px 0}code,pre{font-family:var(--mono);font-size:.92em}code{background:var(--lift);border-radius:4px;padding:.13em .34em;color:var(--main)}pre{padding:20px;line-height:1.7;background:var(--panel);border:1px solid var(--edge);border-radius:9px;overflow:auto;white-space:pre-wrap;tab-size:2}pre code{background:none;padding:0;color:var(--ink);font-size:inherit}.original{font-size:13px;color:var(--sub);margin:10px 0 20px}summary{cursor:pointer;width:fit-content}summary:hover{color:var(--main)}.original pre{margin-top:9px;white-space:pre}
+footer{border-top:1px solid var(--edge);padding:24px 0 34px;margin-top:56px;justify-content:space-between;color:var(--sub);font-size:13px}footer a{gap:5px}footer .ico{width:15px}
+figure,.calc,.taskbox{padding:23px 25px;background:var(--panel);border:1px solid var(--edge);border-radius:12px;font-size:14px}figcaption,.cap{font-size:16px;color:var(--main);gap:12px;justify-content:space-between}figcaption span,.calc p,#calcHint,.legend,.taskbox small{font-size:13px;color:var(--sub)}.calc p{margin:6px 0 18px}.cap button{font-size:13px;color:var(--sub);text-decoration:underline;text-underline-offset:4px}.fields,.figures{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;font-size:13px}.fields input{display:block;width:100%;margin-top:6px;border:1px solid var(--edge);border-radius:6px;background:var(--bg);padding:7px 10px;font-size:16px;color:var(--main)}.figures{border-top:1px solid var(--edge);margin:22px 0 12px;padding-top:18px}.figures b{display:block;font:22px/1.65 var(--mono)}.taskbox{gap:20px}.taskbox small{display:block}.taskbox progress{max-width:180px;margin:0 0 0 auto;height:6px}.taskbox output{font:16px var(--mono);white-space:nowrap}.case{cursor:pointer;gap:9px;font-family:var(--mono)}.case input{cursor:pointer;accent-color:var(--main);width:16px;height:16px;margin:0}.case:has(input:checked){text-decoration:line-through;color:var(--sub)}tr:has(.task:checked){background:var(--panel)}.strip{height:24px;display:flex;gap:3px;margin:18px 0 13px;border-radius:5px;overflow:hidden}.strip i,.legend span:before{background:var(--main)}.strip i:nth-child(2),.legend span:nth-child(2):before{background:var(--sub)}.strip i:nth-child(3),.legend span:nth-child(3):before{background:var(--faint)}.strip i:last-child,.legend span:last-child:before{background:repeating-linear-gradient(120deg,var(--main) 0 1px,transparent 1px 3px)}.legend{display:flex;gap:6px 24px;flex-wrap:wrap}.legend span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+.flow figcaption{font-weight:600}.pipe{gap:10px;justify-content:space-evenly;margin:20px 0 0;text-align:center}.pipe b,.branches div{background:var(--bg);border:1px solid var(--edge);border-radius:7px;padding:10px;flex:1}.pipe .ico{width:16px;color:var(--sub)}.hub{gap:9px;width:fit-content;margin:26px auto 36px;background:var(--main);border-radius:7px;color:var(--bg);padding:8px 22px;font-weight:600;position:relative}.branches{display:grid;gap:12px;grid-template-columns:repeat(3,1fr);position:relative;text-align:center;color:var(--sub);font-size:13px}.branches div{position:relative}.branches b{display:block;font-size:14px}.hub:after,.branches div:before,.branches:before,.hub:before{content:"";position:absolute;background:var(--faint);height:18px;top:-18px;left:50%;width:1px}.hub:after{top:100%}.hub:before{top:-26px;height:26px}.branches:before{width:calc(66.666% + 8px);left:calc(16.666% - 4px);height:1px}
+.demo{padding:0;overflow:hidden;font-size:13px}.demo figcaption{padding:14px 18px;font-size:14px;border-bottom:1px solid var(--edge)}.demo b{gap:7px}.demo em{font-family:inherit;color:var(--sub);font-style:normal}.demoGrid{display:grid;grid-template-columns:16% auto 24%;background:var(--bg)}.demoNav{background:var(--panel);padding:12px 10px}.demoNav>*{padding:7px 12px;display:block;color:var(--sub)}.demoNav b{background:var(--soft);color:var(--main);border-radius:6px}.demoMain,.demoStats{padding:22px}.demoNums{display:flex;justify-content:space-between;color:var(--sub)}.demoNums b{font:24px/1.6 var(--mono)}.demoDaily{border:1px solid var(--edge);padding:12px 16px;background:var(--panel);border-radius:7px;margin:12px 0 18px}.demoDaily b{margin-bottom:5px}.demoDaily div{color:var(--sub)}.demoDaily span{color:var(--main)}.demoFeed{display:grid;grid-template-columns:auto 1fr;gap:10px 18px}.demoFeed b{font:13px var(--mono)}.demo small{display:block;color:var(--sub);font-size:12px}.demoStats{border-left:1px solid var(--edge)}.demoStats svg{width:100%;margin:8px 0 10px}.demoStats div{font-size:12px;margin-top:8px;color:var(--sub)}.demoStats i{height:4px;background:var(--ink);margin:3px 0;display:block;border-radius:5px}
+dialog{padding:0;color:var(--ink);width:min(620px,92vw);background:var(--panel);border:1px solid var(--edge);border-radius:14px;box-shadow:0 20px 95px #0004;top:10vh;margin:0 auto;max-height:80dvh}dialog::backdrop,#overlay{background:#0009}#overlay{position:fixed;inset:0;z-index:10}body:has(dialog[open]),body.drawer{overflow:hidden}.searchline{padding:13px 18px;border-bottom:1px solid var(--edge);gap:12px}.searchline input{font-size:16px;flex:1;min-width:0;outline:none;color:var(--main)}#hint{padding:14px 18px 8px;font-size:12px;color:var(--sub)}#matches{max-height:55dvh;overflow:auto;padding:0 8px 10px}#matches button{display:block;width:100%;border-radius:7px;text-align:left;padding:9px 12px;font-size:14px;word-break:break-word}#matches button.hot,#matches button:hover{background:var(--soft)}#matches small{display:block;color:var(--sub);font-size:12px}#matches button:focus-visible{outline-offset:-3px}.found{outline:1px solid var(--sub);outline-offset:3px}tr.found{outline-offset:-2px;background:var(--lift)}
+@media(max-height:810px){aside{padding-top:22px;padding-bottom:18px}.group{margin:15px 0 6px}nav a{padding-block:7px}.read{padding-top:18px}}
+@media(max-width:1200px){:root{--side:218px;--pad:3.4vw}aside{padding-inline:13px}.bar{padding:0 27px}td,th{padding:13px}.metrics a{padding-left:11%}.intro p{font-size:15px}.demoNav{padding-inline:6px}.demoNav>*{padding:7px}.demoMain,.demoStats{padding:16px}}
+@media(max-width:980px){:root{--bar:58px;--pad:5vw}.bar{gap:14px;padding:0 4vw}.layout{display:block}#menu,#shut{display:flex}aside{display:none;position:fixed;inset:0 auto 0 0;background:var(--bg);width:min(310px,86vw);height:100dvh;z-index:12;padding-top:14px}.drawer aside{display:flex}.hero{grid-template-columns:57% 43%}#search{width:180px}.crumb{display:none}h2{font-size:25px}#summary{margin-top:32px}.pipe{gap:5px}.pipe b{padding:8px 4px}.demoGrid{grid-template-columns:17% auto 24%}}
+@media(max-width:720px){:root{--pad:20px}.bar{padding:0 12px;gap:5px}.brand{gap:7px;font-size:14px}.brand .ico{width:23px;height:23px}.tools{gap:0}#search{width:35px;border:none;background:none;padding:0;margin:0;justify-content:center}#search .ico{width:18px}#search span,kbd{display:none}.hero{padding:32px 0 26px;display:block;position:relative}.drawing{width:26%;position:absolute;top:4px;right:-12px;opacity:.95}.intro p{max-width:100%;font-size:15px}.meta{gap:10px;margin-top:17px}.meta span{padding-left:10px}.eyebrow{font-size:12px}h1{font-size:clamp(26px,6.75vw,37px);margin:15px 0 12px}.metrics{grid-template-columns:1fr 1fr;row-gap:20px;padding:18px 0}.metrics a:nth-child(3){padding:0;border:none}.metrics b{font-size:23px}.metrics small,.metrics a span{font-size:12px}.metrics a{padding-left:13%}h2{font-size:22px}h3{font-size:17px;margin:28px 0 15px}h3 span,h2 span{margin-right:9px}h2 span{font-size:16px}.tbl{margin:16px 0}table,tbody,tr,td{display:block;width:auto}thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}td{padding:4px 15px;border:none;text-align:left!important}td:first-child{padding:11px 15px;background:var(--lift);margin-bottom:7px;font-weight:600!important}td:last-child{padding-bottom:14px}td:not(:first-child):before{content:attr(data-field);font-size:12px;color:var(--faint);font-weight:500;margin-right:10px}tr+tr{border-top:1px solid var(--edge)}section+section{margin-top:42px;padding-top:32px}.demoGrid{grid-template-columns:100%}.demoNav{display:none}.demo figcaption span{display:none}.demoStats{border-left:0;border-top:1px solid var(--edge)}.demoStats svg{height:100px;margin:0 auto}.demoNums{font-size:12px}.demoDaily{font-size:12px;padding:10px}.demoMain{padding:16px}.fields,.figures{grid-template-columns:1fr 1fr;gap:11px}.figures b{font-size:20px}.taskbox{flex-wrap:wrap;gap:10px}.taskbox div{width:100%}.taskbox progress{margin:0;flex:1;max-width:none}.pipe{display:grid;grid-template-columns:1fr 20px 1fr;gap:8px;font-size:13px}.pipe .ico:nth-child(4){grid-row:2;grid-column:3;transform:rotate(90deg);justify-self:center}.pipe b:nth-child(5){grid-row:3;grid-column:3}.pipe .ico:nth-child(6){grid-column:2;grid-row:3;transform:rotate(180deg)}.pipe b:last-child{grid-row:3;grid-column:1}.hub:before{left:20%}.branches{grid-template-columns:1fr}.branches:before{display:none}.branches div+div:before{height:12px;top:-13px}.flow,.traffic,.taskbox,.calc{padding:16px}.traffic figcaption{flex-wrap:wrap}.callout,blockquote{padding:14px 16px}.legend{font-size:12px;gap:4px 12px}footer{font-size:12px}footer span{max-width:60%}pre{padding:13px;font-size:12px}}
+@media(max-width:370px){:root{--pad:16px}.drawing,#print{display:none}.brand{font-size:13px}.meta{font-size:11px}.metrics a{padding-left:9%}}
+
+@media screen and (max-height:855px) and (min-width:981px){
+ aside{padding-top:20px;padding-bottom:16px}.group{margin:14px 0 5px}nav a{padding-block:6px}.read{padding-top:15px}
+}
+@media screen and (max-height:738px) and (min-width:981px){
+ .asidetop{margin-bottom:8px}.group{margin:10px 0 4px}nav a{padding-block:5px}.read{padding-top:12px}
+}
+@media screen and (min-width:1024px) and (max-width:1320px){
+ .hero{grid-template-columns:57% 43%}.intro p{font-size:15px}
+}
+@media screen and (min-width:721px),print{
+.pipe{position:relative}.pipe:after{content:"";position:absolute;top:100%;right:calc(12.5% - 5px);width:calc(37.5% + 5px);height:12px;border-bottom:1px solid var(--faint);border-right:1px solid var(--faint);border-bottom-right-radius:5px}
+.hub:before{height:13px;top:-13px}
+}
+@media screen and (max-width:720px){
+.pipe{position:relative}.pipe:after{content:"";position:absolute;top:100%;left:22%;width:28%;height:12px;border-bottom:1px solid var(--faint);border-left:1px solid var(--faint);border-bottom-left-radius:5px}
+.hub:before{left:50%;height:13px;top:-13px}
+}
+@media print{
+@page{size:A4;margin:15mm 14mm 17mm}
+:root,:root[data-theme]{color-scheme:light;--bg:white;--main:black;--ink:#222;--sub:#444;--faint:#666;--panel:#f8f8f8;--lift:#eee;--line:#ddd;--edge:#ccc;--bar:0px}
+body,body.drawer,body:has(dialog[open]){font:10pt/1.55 "Microsoft YaHei",sans-serif;overflow:visible;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header,aside,.drawer aside,dialog,#overlay,.original,footer,.skip,#reset,#saveinfo{display:none!important}.layout,.tbl{display:block;overflow:visible}.layout,main{padding:0;margin:0;max-width:none}.hero{padding:0 0 12pt;display:grid;grid-template-columns:60% 40%}.drawing{display:block;position:static;opacity:1;width:100%}.intro p{font-size:10pt}.metrics{display:grid;grid-template-columns:repeat(4,1fr);padding-block:12px}.metrics b{font-size:18pt}.metrics a{padding-left:10px}.metrics a span,.metrics small,.meta{font-size:9pt}h1{font-size:25pt}h2,#summary{font-size:17pt}h3{font-size:13pt;margin:16pt 0 8pt}section+section{margin-top:20pt;padding-top:18pt}h2,h3,summary{break-after:avoid}p,li{widows:2;orphans:2}figure,pre,tr,.calc,blockquote,.taskbox,.callout,.metrics,.hero{break-inside:avoid}table{display:table;width:100%;font-size:9pt;line-height:1.55}thead{display:table-header-group;position:static;clip-path:none;width:auto;height:auto}tbody{display:table-row-group}tr{display:table-row}th,td,td:first-child,td:last-child{display:table-cell;font-size:9pt;padding:6pt;background:transparent;vertical-align:top;border-top:1px solid #ccc}td:not(:first-child):before{display:none}th{font-weight:700;background:#eee}.t16 th:first-child,.t17 th:first-child{width:78px}.callout,blockquote,.scope{font-size:9.5pt}.demoGrid{grid-template-columns:16% auto 24%}.demoNav{display:block}.demoStats{border-top:none}.demoDaily,.demoFeed{font-size:9pt}.demoStats svg{height:60px}.pipe{display:flex;font-size:9pt}.pipe .ico{transform:none!important}.branches{grid-template-columns:repeat(3,1fr)}.fields,.figures{grid-template-columns:repeat(4,1fr)}.found{outline:none}.tbl{border:0}.taskbox{flex-wrap:nowrap}.taskbox div{width:auto}.taskbox progress{max-width:200px;margin-left:auto}
+}
+</style></head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<g id="i-logo"><path d="M12 2 3.5 5.4v5.2c0 5 3.6 9.4 8.5 11.4 4.9-2 8.5-6.4 8.5-11.4V5.4Z"/><path d="M6.8 12h2.4l2.1-4.6 2.4 8 1.6-3.4h2.1"/></g>
+<g id="i-search"><circle cx="10" cy="10" r="6.6"/><path d="m15 15 6 6"/></g>
+<g id="i-sun"><circle cx="12" cy="12" r="4"/><path d="M12 1.4V4m0 16v2.6M1.4 12H4m16 0h2.6M4.5 4.5 6.4 6.4m11.2 11.2 1.9 1.9m0-15-1.9 1.9M6.4 17.6l-1.9 1.9"/></g>
+<g id="i-moon"><path d="M20.9 14.2A9.2 9.2 0 0 1 9.8 3.1a9.2 9.2 0 1 0 11.1 11.1Z"/></g>
+<g id="i-print"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></g>
+<g id="i-menu"><path d="M3 5h18M3 12h18M3 19h12"/></g>
+<g id="i-close"><path d="m5 5 14 14M5 19 19 5"/></g>
+<g id="i-grid"><rect x="3" y="3" rx="1.5" width="7" height="7"/><rect x="14" y="3" rx="1.5" width="7" height="7"/><rect x="3" y="14" rx="1.5" width="7" height="7"/><rect x="14" y="14" rx="1.5" width="7" height="7"/></g>
+<g id="i-top"><path d="M12 21V5m-7 7 7-7 7 7"/></g>
+<g id="i-arrow"><path d="M4 12h16m-6-6 6 6-6 6"/></g>
+<g id="i-time"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></g>
+<g id="i-wave"><path d="M1.5 12h5l3-8 5 16 3-8h5"/></g>
+<g id="i-db"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13a8 3 0 0 0 16 0v-13M4 12a8 3 0 0 0 16 0"/></g>
+<g id="i-chip"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3"/></g>
+</defs></svg>
+<a class="skip" href="#overview">跳到正文</a>
+<header><div class="bar">
+<button id="menu" class="iconbtn" aria-controls="aside" aria-expanded="false" aria-label="打开目录"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></button>
+<a href="#overview" class="brand"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"/></svg>手机安全情报平台</a><span class="crumb">方案文档</span>
+<div class="tools">
+<button id="search" aria-label="搜索方案"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><span>搜索文档</span><kbd>Ctrl K</kbd></button>
+<button class="iconbtn" id="theme" aria-label="切换明暗主题"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-moon"/></svg></button>
+<button class="iconbtn" id="print" title="打印或保存为 PDF" aria-label="打印或保存为 PDF"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-print"/></svg></button>
+</div></div></header>
+<div class="layout">
+<div id="overlay" hidden></div>
+<aside id="aside" aria-label="阅读导航">
+<div class="asidetop"><span>文档目录</span><button id="shut" class="iconbtn" aria-label="关闭目录"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<nav><a href="#overview" aria-current="location"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-grid"/></svg>方案总览</a><div class="group">产品设计</div><a href="#product"><span>01</span>产品目标与范围</a><a href="#interface"><span>02</span>界面与操作</a><a href="#evidence"><span>03</span>情报判定</a><div class="group">数据与分析</div><a href="#sources"><span>04</span>来源接入与核验</a><a href="#schedule"><span>05</span>采集与每日简报</a><a href="#ai"><span>06</span>AI 分析与密钥</a><div class="group">工程与交付</div><a href="#architecture"><span>07</span>桌面技术架构</a><a href="#performance"><span>08</span>轻量化预算</a><a href="#delivery"><span>09</span>开发与分发</a><a href="#acceptance"><span>10</span>首版验收清单</a></nav>
+<div class="read"><div><span>阅读进度</span><output id="pc">0%</output></div><progress id="pct" max="100" value="0"></progress></div>
+</aside>
+<main><section id="overview"><div class="hero">
+<div class="intro"><div class="eyebrow">产品需求与技术方案</div>
+<h1>手机安全情报平台</h1><p>每天北京时间 09:00，用一页回答三个问题。手机安全领域发生了什么？哪些事件有证据表明 AI 参与其中？有哪些风险值得现在处理？</p>
+<div class="meta"><b>v1.0</b><time datetime="2026-12-17">2026.12.17</time><span>Windows 桌面端</span></div></div>
+<svg class="drawing" viewBox="0 0 468 320" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r=".85" fill="currentColor" stroke="none"/></pattern>
+<radialGradient id="halo"><stop stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+<mask id="fade"><ellipse fill="url(#halo)" stroke="none" cx="234" cy="160" rx="240" ry="179"/></mask>
+<pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" opacity=".35" stroke-width="1"/></pattern>
+<linearGradient id="glass" x1=".15" y1="0" x2=".8" y2="1"><stop stop-color="currentColor" stop-opacity=".24"/><stop offset=".6" stop-color="currentColor" stop-opacity=".025"/><stop offset="1" stop-color="currentColor" stop-opacity=".08"/></linearGradient>
+<g id="plane"><rect x="0" y="0" width="141" height="249" rx="23"/></g>
+<path id="sh" d="M0 -73C20 -59 36 -53 59 -50V-9C59 33 35 62 0 80C-35 62 -59 33 -59 -9V-50C-36 -53 -20 -59 0 -73Z"/>
+<path id="mark" d="M-5 0H5M0-5V5"/>
+</defs>
+<g mask="url(#fade)"><rect fill="url(#dots)" width="468" height="320" stroke="none"/>
+<g stroke-width=".8" opacity=".46"><path d="M0 70 460 315M0 150 390 358M77 0 468 208M45 309 468 84M0 252 460 7M0 176 363-17M103 0V320M371 0V320M230 0V320"/></g></g>
+<g opacity=".67"><use href="#mark" x="103" y="52"/><use href="#mark" x="371" y="269"/><use href="#mark" x="396" y="85"/><use href="#mark" x="51" y="253"/></g>
+<g transform="matrix(.99 .525 -.99 .525 288 75)">
+<use href="#plane" transform="translate(32 32)" stroke-dasharray="3 5" opacity=".36"/>
+<use href="#plane" transform="translate(19 19)" fill="url(#scan)" opacity=".45"/>
+<use href="#plane" transform="translate(10 10)" fill="var(--bg)" stroke-width="1.8" opacity=".9"/>
+<use href="#plane" transform="translate(6 6)" opacity=".32"/>
+<use href="#plane" fill="var(--bg)" stroke-width="1.8"/><use href="#plane" fill="url(#glass)"/>
+<rect x="5" y="5" width="131" height="239" rx="19" stroke-width="1" opacity=".7"/>
+<path d="M57 14H84M49 235H92" stroke-width="3"/><path d="M144 52v32m0 10v15" stroke-width="1.8"/>
+<g transform="translate(70.5 124.5)"><circle r="52" stroke-dasharray="2 5" opacity=".72"/><circle r="43" opacity=".55"/><circle r="37" stroke-width="2"/><circle r="27" opacity=".42"/><circle r="16" opacity=".3"/></g>
+</g>
+<g opacity=".6" stroke-dasharray="2 5"><path d="M108 169v-53l39-20h42M331 170v-42l-36-19M231 70V21"/></g>
+<g transform="translate(230 110) skewY(-10) scale(.91 .96)">
+<use href="#sh" transform="translate(16 8)" fill="var(--bg)" opacity=".55" stroke-dasharray="3 4"/>
+<use href="#sh" transform="translate(9 4)" fill="var(--bg)"/><use href="#sh" transform="translate(9 4)" fill="url(#scan)"/>
+<use href="#sh" stroke-width="2" fill="var(--bg)"/><use href="#sh" fill="url(#glass)"/>
+<use href="#sh" transform="scale(.86)" stroke-width="1" opacity=".66"/>
+<path d="M-34 0H-19L-8-25L6 24L17 0H34" stroke-width="4"/>
+</g>
+<g fill="currentColor" stroke="none"><circle cx="108" cy="169" r="2.6"/><circle cx="331" cy="170" r="2.6"/><circle cx="231" cy="21" r="2.6"/></g></svg>
+</div>
+<div class="metrics" aria-label="方案关键指标">
+<a href="#sec-5-2"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-time"/></svg>每日简报</span><b>09:00 <small>北京时间</small></b></a>
+<a href="#schedule"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wave"/></svg>新闻检查周期</span><b>15 <small>分钟</small></b></a>
+<a href="#sources"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-db"/></svg>首版来源</span><b>11 <small>个入口</small></b></a>
+<a href="#performance"><span><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chip"/></svg>托盘内存目标</span><b>≤ 60 <small>MiB</small></b></a>
+</div>
+<h2 id="summary">一页决策摘要</h2><div class="tbl c3 t1"><table>
+<thead>
+<tr>
+<th scope="col">用户要做的事</th>
+<th scope="col">首版做法</th>
+<th scope="col">需要知道的限制</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="用户要做的事">早上快速了解变化</td><td data-field="首版做法">09:00 发送 Windows 通知，应用内保留可追溯日报。最多先展示 5 条要闻</td><td data-field="需要知道的限制">需要电脑开机、用户已登录且程序运行。错过后补发</td></tr>
+<tr><td data-field="用户要做的事">随时跟踪最新动态</td><td data-field="首版做法">新闻订阅默认每 15 分钟检查，确认重大事件后立即通知</td><td data-field="需要知道的限制">计时起点是来源公开且可被读取。官网、数据库按更新节奏单独调度</td></tr>
+<tr><td data-field="用户要做的事">判断 AI 到底做了什么</td><td data-field="首版做法">独立 AI 专区，分列 AI 的作用、研究阶段、实际影响和原始证据</td><td data-field="需要知道的限制">不因标题同时出现「AI」和「手机」就认定系统被攻破</td></tr>
+<tr><td data-field="用户要做的事">从本机测试到交给别人</td><td data-field="首版做法">Tauri 2 + TypeScript + Rust + SQLite，按当前 Windows 用户安装</td><td data-field="需要知道的限制">每台电脑独立采集、存储、计费。没有共享账号或后台服务器</td></tr>
+<tr><td data-field="用户要做的事">控制体积与费用</td><td data-field="首版做法">关闭窗口释放界面，托盘保留调度。先用本地规则筛选，再按需调用模型</td><td data-field="需要知道的限制">无 Key 仍可用，外文原文不会自动获得完整中文翻译</td></tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>轻量化目标</strong>　在线安装包 ≤ 20 MiB，托盘空闲私有工作集 ≤ 60 MiB，前台常规浏览 ≤ 220 MiB。以上是待验证预算，统计包含本应用产生的 WebView2 子进程。详细测法见<a href="#performance">资源预算</a>。</p><p class="scope">本机试用 → 独立安装包。本文是实施与验收依据。产品方向已确认，技术选型、数值预算和分期为建议基线。文中只有标明「本机核验」的内容来自本次检查。软件、定时任务和模型调用均未上线。</p></section><section id="product"><h2><span>01</span>产品目标与范围</h2><h3 id="sec-1-1"><span>1.1</span>使用者和关键任务</h3>
+<ul>
+<li><strong>个人试用者</strong>在开机后看到上次离线期间的重要变化。需要读原文时，能从结论直接定位公告或研究报告。</li>
+<li><strong>日常关注手机安全的同事</strong>安装后即可查看公开情报，自己决定是否配置 AI。无需开发环境，无需向分发人索取共用密钥。</li>
+<li><strong>维护者</strong>能区分网站停更、连接失败、网页改版、模型不可用和确实没有新增，能单独关闭异常来源。</li>
+</ul>
+<p>首版只处理公开资讯、风险解释和修复建议。不读取手机、设备清单或用户文件，不进行设备扫描、攻击验证或样本下载。首版不建团队后台、云同步、移动客户端、向量数据库或本地大模型服务。</p>
+<h3 id="sec-1-2"><span>1.2</span>内容优先级</h3>
+<div class="tbl c3 t2"><table>
+<thead>
+<tr>
+<th scope="col">主题</th>
+<th scope="col">纳入范围</th>
+<th scope="col">重要的排除条件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="主题"><b class="tag">P0</b> AI 与手机系统安全</td><td data-field="纳入范围">AI 辅助发现系统漏洞、研究人员披露的受控验证、有证据的 AI 参与攻击事件</td><td data-field="重要的排除条件">泛 AI 新闻、普通 AI 功能发布、只用 AI 写摘要的报道</td></tr>
+<tr><td data-field="主题"><b class="tag">P1</b> 操作系统</td><td data-field="纳入范围">Android、iOS、HarmonyOS 重大漏洞、零日披露、系统补丁及重要修订</td><td data-field="重要的排除条件">仅涉及桌面系统且无移动端证据</td></tr>
+<tr><td data-field="主题"><b class="tag">P2</b> 硬件与底层</td><td data-field="纳入范围">手机芯片、基带、固件、驱动、可信执行环境</td><td data-field="重要的排除条件">同一厂商的汽车或服务器产品，除非有手机受影响的证据</td></tr>
+<tr><td data-field="主题"><b class="tag">P3</b> 用户侧威胁</td><td data-field="纳入范围">移动恶意软件、间谍软件、隐私泄露及重要应用风险</td><td data-field="重要的排除条件">无具体移动端关联的通用诈骗新闻</td></tr>
+<tr><td data-field="主题"><b class="tag">P4</b> 研究与防御</td><td data-field="纳入范围">安全会议、论文、行业研究、防御技术和趋势</td><td data-field="重要的排除条件">重复营销、缺少来源的转载及岗位广告</td></tr>
+</tbody>
+</table></div>
+<p>一条事件只设一个主主题，可附多个标签。主主题按 P0 至 P4 优先选择。平台可多选，允许「平台未明确」。仅有芯片厂商名时不推断所有搭载该芯片的手机均受影响。</p>
+<h3 id="sec-1-3"><span>1.3</span>版本完成的判断</h3>
+<ol>
+<li>打开首页后，用户能在 30 秒内找到今天最重要的变化、相关平台和信息可信程度。</li>
+<li>进入任一重点事件，最多两次点击可打开支撑该结论的原始来源。关键结论没有证据时明确显示「未证实」。</li>
+<li>关掉主窗口后仍能收到简报。在没有 Key、网络中断、部分源失败时，历史和来源状态仍可查看。</li>
+<li>换一台 Windows 电脑安装，用户可以独立输入自己的模型配置。安装包不带测试者的资讯、偏好、日志或密钥。</li>
+</ol></section><section id="interface"><h2><span>02</span>界面与操作</h2><h3 id="sec-2-1"><span>2.1</span>首页</h3>
+<p>默认深色，黑白灰为主，支持一键切换浅色并记住选择。只有风险、警告和连接状态使用强调色，始终配文字或图标。使用系统字体和本地 SVG 图标，正文不依赖网络字体、封面图、动画或远程脚本。</p>
+<figure class="demo">
+<figcaption><b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logo"/></svg>手机安全情报</b><span>上次检查 08:47　·　8 个正常　·　1 个延迟</span><em>界面示意</em></figcaption>
+<div class="demoGrid">
+<div class="demoNav"><b>概览</b><span>实时情报</span><span>AI 专区</span><span>每日简报</span><span>收藏与历史</span><span>来源状态</span><span>设置</span></div>
+<div class="demoMain">
+<div class="demoNums"><div>今日新增<b>12</b></div><div>重大风险<b>1</b></div><div>AI 相关<b>2</b></div><div>待核实<b>3</b></div></div>
+<div class="demoDaily"><b>今日简报　09:00</b>
+<div>优先处理　<span>厂商已更新修复范围</span></div><div>值得关注　<span>研究团队披露 AI 辅助发现</span></div></div>
+<div class="demoFeed"><b>08:42</b><div>系统修复范围更新<small>高风险　·　厂商公告　·　2 个独立来源</small></div>
+<b>08:13</b><div>AI 辅助发现<small>观察　·　实验研究　·　尚无在野证据</small></div></div>
+</div>
+<div class="demoStats"><b>新增趋势</b><small>近 7 天</small>
+<svg viewBox="0 0 180 80" role="img" aria-label="虚构的新增趋势折线" fill="none" stroke="currentColor"><path opacity=".2" d="M0 9H180M0 39H180M0 69H180"/><path d="M1 56 31 31 61 48 91 39 121 12 151 31 179 18V76H1Z" fill="currentColor" stroke="none" opacity=".07"/><path stroke-width="2" d="M1 56 31 31 61 48 91 39 121 12 151 31 179 18"/></svg>
+<b>系统分布</b>
+<div>Android<i style="width:85%"></i></div><div>iOS<i style="width:60%"></i></div><div>HarmonyOS<i style="width:38%"></i></div>
+</div></div></figure>
+<details class="original"><summary>查看原始文字示意</summary><pre><code class="language-text">手机安全情报     上次检查 08:47    8 个正常 · 1 个延迟    [立即刷新] [明暗]
+─────────────────────────────────────────────────────────────────────
+概览          今日新增 12      重大风险 1      AI 相关 2      待核实 3
+实时情报      ┌ 今日简报  09:00 ──────────────────────┐  7 / 30 / 90 天
+AI 专区       │ 优先处理 · 厂商已更新修复范围      查看 │  新增趋势
+每日简报      │ 值得关注 · 研究团队披露 AI 辅助发现    │  系统分布
+收藏与历史    └───────────────────────────────────────┘
+来源状态      [全部平台 ▾] [风险 ▾] [证据 ▾] [搜索标题、厂商、CVE]
+设置          08:42  高  │ 系统修复范围更新   厂商公告 · 2 个独立来源
+              08:13  观察│ AI 辅助发现        实验研究 · 尚无在野证据
+</code></pre></details>
+<p>以上为虚构界面示例。首页首屏突出「该处理什么」和「证据在哪里」。窄窗先折叠侧栏，再将图表放到列表下方。首版按 1366 × 768 和 1920 × 1080、100% 至 150% 缩放检查，支持键盘操作和可见焦点。</p>
+<h3 id="sec-2-2"><span>2.2</span>功能与交互</h3>
+<div class="tbl c2 t3"><table>
+<thead>
+<tr>
+<th scope="col">功能</th>
+<th scope="col">用户操作与界面结果</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="功能">今日概览</td><td data-field="用户操作与界面结果">点击数字筛选列表。今日按北京时间 00:00 至今统计，与跨日简报分开。显示最后检查时间、上次成功时间及覆盖缺口</td></tr>
+<tr><td data-field="功能">实时情报</td><td data-field="用户操作与界面结果">默认按实质更新倒序，支持按风险或主题排序。翻阅旧文时只提示「有新内容」，点击后回到顶部，避免列表跳动</td></tr>
+<tr><td data-field="功能">AI 安全专区</td><td data-field="用户操作与界面结果">按 AI 角色、实验或现实场景、证据状态筛选。已核实与待核实分栏。无可信更新时明确说明</td></tr>
+<tr><td data-field="功能">趋势与分布</td><td data-field="用户操作与界面结果">7 / 30 / 90 天切换，点击日期或系统联动列表。无采集记录的日期用断线表示。平台采用条形图，多平台事件可各计一次</td></tr>
+<tr><td data-field="功能">事件详情</td><td data-field="用户操作与界面结果">右侧展开中文要点、影响与修复范围、AI 参与证据、时间线、分歧、关联事件、原文。返回保留筛选和滚动位置</td></tr>
+<tr><td data-field="功能">历史与收藏</td><td data-field="用户操作与界面结果">组合搜索标题、摘要、CVE、平台、厂商、时间、来源和已读状态。离线可用，收藏不随常规清理删除</td></tr>
+<tr><td data-field="功能">每日简报</td><td data-field="用户操作与界面结果">按日回看原始快照，展示生成、补发和数据截止时间。后续更正带到事件最新版本，保留更正记录</td></tr>
+<tr><td data-field="功能">来源与设置</td><td data-field="用户操作与界面结果">查看各源最新条目时间、成功时间、失败原因、下次检查。支持单源重试、停用，配置频率、通知、自启、主题、AI 与数据清理</td></tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>首次运行</strong>　直接提供「先浏览公开资讯」和「配置 AI」两个入口。首次登录自启由用户选择，明确关闭窗口会进入托盘，选择退出会停止更新。历史导入显示进度，不把首次抓到的旧新闻弹成今日警报。</p></section><section id="evidence"><h2><span>03</span>情报如何判定</h2><h3 id="sec-3-1"><span>3.1</span>主题、证据与风险分开显示</h3>
+<p><strong>主题</strong>决定阅读顺序，<strong>证据</strong>说明某个说法有多可靠，<strong>风险</strong>决定是否打扰用户。厂商确认了漏洞，不代表同时确认 AI 参与或已经发生现实攻击。每条关键说法单独关联来源。</p>
+<div class="tbl c3 t4"><table>
+<thead>
+<tr>
+<th scope="col">要回答的问题</th>
+<th scope="col">允许的标注</th>
+<th scope="col">判断原则</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="要回答的问题">AI 做了什么</td><td data-field="允许的标注">辅助发现、辅助分析、参与受控验证、被报告用于实际攻击、仅提及、未知</td><td data-field="判断原则">有明确手机对象和具体角色才进 P0 正栏。标题猜测保留在待核实栏</td></tr>
+<tr><td data-field="要回答的问题">研究到哪一步</td><td data-field="允许的标注">发现问题、受控环境验证、实际攻击获证实、未知</td><td data-field="判断原则">复现某项缺陷不自动升级为整机失陷。分别标明组件、系统权限或设备层面的已知影响</td></tr>
+<tr><td data-field="要回答的问题">哪些结论可信</td><td data-field="允许的标注">一手披露、独立印证、单一报道、存在争议、已更正</td><td data-field="判断原则">官方公告对修复范围优先，研究者原文对研究过程优先。转载不增加独立证据数</td></tr>
+<tr><td data-field="要回答的问题">用户现在做什么</td><td data-field="允许的标注">紧急、高、关注、一般、待定</td><td data-field="判断原则">依据移动端适用性、现实利用证据、影响与修复状态。保留原始严重性及评分来源，缺失不填零</td></tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>进入紧急通知的条件</strong>　先确定手机适用范围，再检查以下任一条件是否成立。</p>
+<ol>
+<li>厂商明确披露该风险已经被实际利用。</li>
+<li>对应 CVE 命中 <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener noreferrer">CISA 已知被利用漏洞目录</a>，且另有可靠证据说明相关手机产品受到影响。</li>
+<li>主管机构已针对该移动风险发出紧急处置建议。</li>
+</ol>
+<p>目录只证明该条漏洞有利用记录时，不能据此宣称某一机型已遭攻击。存在证据冲突时显示具体分歧，暂停有争议的自动升级。普通高风险进入首页和日报。</p>
+<p class="callout"><strong>更正原则</strong>　若后续撤稿或修订影响结论，保留旧结论、变更时间和依据。已弹过紧急告警且处置建议发生反转时，发送一次更正。风险降级、补丁版本变更和新增 AI 证据在事件时间线上可见。</p>
+<h3 id="sec-3-2"><span>3.2</span>一条新闻、一条事件、一项漏洞</h3>
+<ul>
+<li><strong>报道</strong>是一篇文章或一页公告，保留 URL、标题、作者或机构、首发时间、抓取时间、原语言与短摘录。</li>
+<li><strong>事件</strong>是用户希望跟踪的一次披露、一次攻击活动或一次补丁发布。多篇转载聚合为同一条，可展开查证。</li>
+<li><strong>漏洞</strong>以 CVE 等公开标识关联事件。一次月度更新含多项漏洞时保留一条补丁事件和可展开的漏洞列表。单个漏洞有重大独立进展时单列并互链。</li>
+</ul>
+<p><strong>判重顺序</strong></p>
+<ol>
+<li>同源稳定 ID 或规范化 URL 命中已有报道则比较正文摘要指纹。去除明确的跟踪参数，保留可能改变正文的查询参数。</li>
+<li>先匹配厂商公告号、研究原文链接或同一公开标识下的同类事件，再检查平台、组件、时间和事件类型。只共享一个 CVE 的两份月报不能直接合并。</li>
+<li>没有强标识时，在近 14 天内对相同实体、平台、时间接近的标题和摘要做中英文关键词与字符片段相似度比较。只做「可能相关」提示。跨语种不确定时宁可并列。</li>
+<li>保留引用来源与转载链。七家转载同一篇研究只计一份原始证据。新增转载、排版修改不改变事件排名，不重复收费或通知。</li>
+<li>影响范围、在野状态、补丁、证据等级或关键结论变化时递增事件版本。历史关联按组件、平台、研究组织和公开标识计算，并显示关联理由。</li>
+</ol>
+<h3 id="sec-3-3"><span>3.3</span>例子｜同一件事如何逐步更新</h3>
+<div class="tbl c3 t5"><table>
+<thead>
+<tr>
+<th scope="col">虚构输入</th>
+<th scope="col">平台显示</th>
+<th scope="col">通知行为</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="虚构输入">实验室说明用 AI 在手机系统组件中发现问题</td><td data-field="平台显示">P0 · 一手研究 · AI 辅助发现 · 设备影响待定</td><td data-field="通知行为">AI 专区和简报收录</td></tr>
+<tr><td data-field="虚构输入">三家媒体转述为「AI 已攻破所有手机」</td><td data-field="平台显示">同一事件新增三条报道，夸大说法缺少证据</td><td data-field="通知行为">不新增事件，不发紧急通知</td></tr>
+<tr><td data-field="虚构输入">厂商随后确认影响版本并发布补丁</td><td data-field="平台显示">事件增加修复范围，AI 角色仍由研究报告支持</td><td data-field="通知行为">重点更新列入简报</td></tr>
+<tr><td data-field="虚构输入">后续厂商确认该移动端问题正被实际利用</td><td data-field="平台显示">风险升级为紧急。实际攻击是否也使用 AI 仍单独判断</td><td data-field="通知行为">立即通知一次，点击查看厂商建议</td></tr>
+</tbody>
+</table></div></section><section id="sources"><h2><span>04</span>来源接入与本机核验</h2><p>2026-12-17 在当前 Windows 网络环境，以 HTTPS 公开请求检查入口、返回格式、样例条目或公告详情。以下为单次抽查。可访问性、内容时效、长期稳定性和再分发许可需要分开验证。频率为设计默认值，服从来源规则、缓存有效期和退避策略。</p>
+<h3 id="sec-4-1"><span>4.1</span>首版默认接入清单</h3>
+<div class="tbl c3 t6"><table>
+<thead>
+<tr>
+<th scope="col">类型与原始入口</th>
+<th scope="col">本机核验</th>
+<th scope="col">默认检查与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="类型与原始入口"><a href="https://source.android.com/docs/security/bulletin/asb-overview" target="_blank" rel="noopener noreferrer">Android 公告目录</a></td><td data-field="本机核验">目录及<a href="https://source.android.com/docs/security/bulletin/2026/2026-12-01" target="_blank" rel="noopener noreferrer">当月详情</a>返回 HTML，可见补丁与 CVE 信息</td><td data-field="默认检查与处理">每小时检查目录，发现新增再读详情，近期详情每天复查修订</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://support.apple.com/zh-cn/100100" target="_blank" rel="noopener noreferrer">Apple 安全性发布</a></td><td data-field="本机核验">可定位 iOS 链接，<a href="https://support.apple.com/zh-cn/150141" target="_blank" rel="noopener noreferrer">抽样详情</a>含 CVE，中文入口也可能出现英文正文</td><td data-field="默认检查与处理">每小时检查，优先 iOS 和明确影响 iPhone 的组件</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://consumer.huawei.com/cn/support/bulletin/" target="_blank" rel="noopener noreferrer">华为手机与平板安全更新</a></td><td data-field="本机核验">目录及<a href="https://consumer.huawei.com/cn/support/bulletin/2026/12/" target="_blank" rel="noopener noreferrer">当月详情</a>可读取</td><td data-field="默认检查与处理">每小时检查，按公告明确的系统和版本分类，保留中文字段</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json" target="_blank" rel="noopener noreferrer">CISA KEV JSON</a></td><td data-field="本机核验">JSON 约 1.98 MB，有 ETag 和 Last-Modified。可用<a href="https://github.com/cisagov/kev-data" target="_blank" rel="noopener noreferrer">官方镜像说明</a>核对</td><td data-field="默认检查与处理">每小时条件请求。更新时对比新增和变更条目，镜像不算新证据</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://nvd.nist.gov/developers/vulnerabilities" target="_blank" rel="noopener noreferrer">NVD CVE API</a></td><td data-field="本机核验"><a href="https://services.nvd.nist.gov/rest/json/cves/2.0?resultsPerPage=1" target="_blank" rel="noopener noreferrer">最小查询</a>返回 JSON</td><td data-field="默认检查与处理">仅对新出现或需复核的 CVE 批量补充元数据，每 2 小时合并处理</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://projectzero.google/feed.xml" target="_blank" rel="noopener noreferrer">Google Project Zero</a></td><td data-field="本机核验">Atom 可解析，样本 10 条</td><td data-field="默认检查与处理">每 15 分钟，研究与原始披露</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://blog.google/innovation-and-ai/technology/safety-security/rss/" target="_blank" rel="noopener noreferrer">Google Safety &amp; Security</a></td><td data-field="本机核验">RSS 可解析，样本 20 条</td><td data-field="默认检查与处理">每小时，用于补充厂商安全研究及 AI 关联</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://feeds.feedburner.com/TheHackersNews" target="_blank" rel="noopener noreferrer">The Hacker News</a></td><td data-field="本机核验">RSS 可解析，样本 50 条</td><td data-field="默认检查与处理">每 15 分钟，对重要报道追溯一手依据</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://www.bleepingcomputer.com/feed/" target="_blank" rel="noopener noreferrer">BleepingComputer</a></td><td data-field="本机核验">Windows 系统证书链下 RSS 可解析，样本 15 条</td><td data-field="默认检查与处理">每 15 分钟，短列表需监测断档</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://www.freebuf.com/feed" target="_blank" rel="noopener noreferrer">FreeBuf</a></td><td data-field="本机核验">不同客户端分别得到 RSS 20 条和 HTML</td><td data-field="默认检查与处理">每 15 分钟，先验格式与条目结构，异常时保留上次数据</td></tr>
+<tr><td data-field="类型与原始入口"><a href="https://rss.arxiv.org/rss/cs.CR" target="_blank" rel="noopener noreferrer">arXiv cs.CR</a></td><td data-field="本机核验">RSS 可解析，样本 85 条</td><td data-field="默认检查与处理">每 6 小时，仅保留涉及移动安全的研究，标明预印本</td></tr>
+</tbody>
+</table></div>
+<p>默认清单共 11 个入口，其中 NVD 用于补充字段。以上样本数仅指响应内的条目数量，未经手机相关性过滤。<strong>不得把订阅条目数当成手机安全事件数。</strong></p>
+<h3 id="sec-4-2"><span>4.2</span>扩展来源与进入条件</h3>
+<div class="tbl c2 t7"><table>
+<thead>
+<tr>
+<th scope="col">来源</th>
+<th scope="col">当前证据与后续处理</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="来源"><a href="https://www.qualcomm.com/company/product-security/bulletins" target="_blank" rel="noopener noreferrer">Qualcomm 安全公告</a></td><td data-field="当前证据与后续处理">本机返回动态页面外壳，未直接读出公告列表。先保留官方入口，寻找正式订阅或结构化渠道，避免随程序打包浏览器自动化组件</td></tr>
+<tr><td data-field="来源"><a href="https://citizenlab.ca/feed/" target="_blank" rel="noopener noreferrer">Citizen Lab</a></td><td data-field="当前证据与后续处理">本机多次连接超时。待网络复测后纳入，当前不宣称已覆盖</td></tr>
+<tr><td data-field="来源"><a href="https://www.anquanke.com/rss" target="_blank" rel="noopener noreferrer">安全客</a>、<a href="https://bbs.kanxue.com/" target="_blank" rel="noopener noreferrer">看雪</a></td><td data-field="当前证据与后续处理">分别遇到证书吊销检查不可达和 HTTP 502。保持证书验证，暂列可选来源</td></tr>
+<tr><td data-field="来源"><a href="https://www.usenix.org/conferences" target="_blank" rel="noopener noreferrer">USENIX</a>、<a href="https://www.blackhat.com/" target="_blank" rel="noopener noreferrer">Black Hat</a></td><td data-field="当前证据与后续处理">会议目录可作线索，Black Hat 入口本次返回 403。优先允许订阅的议程和作者公开原文，不绕过访问限制</td></tr>
+<tr><td data-field="来源"><a href="https://www.microsoft.com/en-us/security/blog/feed/" target="_blank" rel="noopener noreferrer">Microsoft Security</a>、<a href="https://blog.talosintelligence.com/rss/" target="_blank" rel="noopener noreferrer">Cisco Talos</a>、<a href="https://www.anthropic.com/research" target="_blank" rel="noopener noreferrer">Anthropic Research</a></td><td data-field="当前证据与后续处理">前两者可解析 RSS，后者为公开研究页。用七天试跑衡量移动相关新增量和带宽，再决定是否默认开启</td></tr>
+<tr><td data-field="来源"><a href="https://www.cve.org/" target="_blank" rel="noopener noreferrer">CVE</a>、X、Reddit 与研究者账号</td><td data-field="当前证据与后续处理">CVE 作为公开标识和原始记录入口。社交渠道仅在有可用、获准的 API 与配额时接入，独立开关，单条帖子只作线索</td></tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>时效反例</strong>　本机访问<a href="https://feeds.feedburner.com/GoogleOnlineSecurityBlog" target="_blank" rel="noopener noreferrer">旧 Google 安全订阅</a>时得到 25 条记录，首条时间仍在 2026 年 4 月。因此保留「最后成功检查」和「源内最新条目」两个时间。低频研究机构按历史节奏判断，长期未更新只提示人工复核。</p>
+<p class="callout"><strong>准入条件</strong>　确认服务条款、速率、署名、摘要和模型处理权限。每个来源配置正文获取、短摘录保存、外发给 AI 三个独立开关。权限不清时保留允许展示的元数据和原文链接。每个适配器至少有正常、内容为空、结构变化三组测试，连续七天记录健康度后再默认启用。NVD 使用前复核其<a href="https://nvd.nist.gov/developers/start-here" target="_blank" rel="noopener noreferrer">开发者说明</a>及<a href="https://nvd.nist.gov/developers/terms-of-use" target="_blank" rel="noopener noreferrer">使用条款</a>，在关于页展示来源归属及所需声明。</p></section><section id="schedule"><h2><span>05</span>自动采集、告警与每天 09:00 简报</h2><h3 id="sec-5-1"><span>5.1</span>数据流</h3>
+<figure class="flow">
+<figcaption>从公开来源到本地情报</figcaption>
+<div class="pipe"><b>公开来源</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg><b>HTTPS 增量请求</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg><b>按格式解析</b><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg><b>过滤与去重</b></div>
+<div class="hub"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-db"/></svg>本地事件与证据</div>
+<div class="branches">
+<div><b>风险规则</b>通知记录 → Windows</div>
+<div><b>可选 AI</b>校验证据 → 中文解读</div>
+<div><b>查询与汇总</b>首页、趋势、09:00 简报</div>
+</div></figure>
+<details class="original"><summary>查看原始文字示意</summary><pre><code class="language-text">公开来源 → HTTPS 增量请求 → 按格式解析 → 过滤与去重 → 本地事件与证据
+                                                      ├─ 风险规则 → 通知记录 → Windows
+                                                      ├─ 可选 AI → 校验证据 → 中文解读
+                                                      └─ 查询与汇总 → 首页、趋势、09:00 简报
+</code></pre></details>
+<ul>
+<li><strong>调度</strong>　Rust 保存每个来源的下一次执行时间，由一个定时器等待最近到期项。新闻默认 15 分钟，可选 15 / 30 / 60 分钟。慢源按上表独立执行。手动刷新合并正在进行的任务并尊重限流。</li>
+<li><strong>请求</strong>　同一时间最多 3 个采集请求，同一域名最多 1 个。分散启动时间，优先条件请求，304 只更新检查状态。默认总超时 20 秒，解压后订阅和公告上限 4 MiB，KEV 上限 8 MiB。大响应按流读取，超过上限记录异常。</li>
+<li><strong>解析</strong>　RSS/Atom、JSON、少数厂商 HTML 分别用静态解析器。先取列表，仅选取允许访问且有价值的新增详情。禁止执行脚本和 XML 外部实体，不自动抓取文章内的任意链接。只在数据与游标一起提交成功后前移同步位置。</li>
+<li><strong>健康度</strong>　分别记录正常、暂无新增、延迟、解析异常、受限、已停用。401/403 停止密集重试，429 遵循 Retry-After，网络错误按 5、15、60 分钟退避并加抖动。单源失败不影响其他源。空白页面、验证页和格式异常不得清空历史。</li>
+<li><strong>补录</strong>　首次启动为现有数据建立基线，近 24 小时内有明确发布时间的条目可以进入首份简报。其余归入历史，首次批量导入不发逐条警报。恢复时按来源游标补采，支持时间范围的来源重叠回查并去重。遇到仅保留最近若干条的 RSS，若无法与旧游标衔接，注明缺失区间和原因。</li>
+<li><strong>时延</strong>　实时指轮询后的及时呈现。15 分钟源在正常情况下通常需等待最多一个轮询周期，再加来源自身延迟和处理时间。进入本地紧急规则后目标 60 秒内提交系统通知，不等待模型生成。</li>
+</ul>
+<h3 id="sec-5-2"><span>5.2</span>简报如何避免漏报和重复</h3>
+<div class="tbl c2 t8"><table>
+<thead>
+<tr>
+<th scope="col">场景</th>
+<th scope="col">系统行为</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="场景">正常在线</td><td data-field="系统行为">08:55 整理缓存并检查即将到期的来源，09:00 用截止时已提交的数据生成本地快照。网络慢或模型超时均不阻塞</td></tr>
+<tr><td data-field="场景">统计窗口</td><td data-field="系统行为">北京时间从昨日 09:00（含）至今日 09:00（不含）。正常运行时按首次收录或实质更新的入库时间归集。漏采恢复按下文的补录规则处理</td></tr>
+<tr><td data-field="场景">09:00 时断网</td><td data-field="系统行为">如期生成缓存版，显示最后成功同步与未覆盖来源。恢复后补充同一份简报并标注修订，普通更新不重复弹窗</td></tr>
+<tr><td data-field="场景">睡眠、退出或关机错过 09:00</td><td data-field="系统行为">恢复、启动、登录自启时核对缺失日期，先补采，最长等待 60 秒后用已有数据生成。连续漏多日只推一条汇总，逐日记录覆盖情况</td></tr>
+<tr><td data-field="场景">今天首次安装且已过 09:00</td><td data-field="系统行为">显示「首次概览」及可覆盖时间，不伪造此前每日推送。下一个 09:00 转入正常节奏</td></tr>
+<tr><td data-field="场景">当日没有 P0 或没有新增</td><td data-field="系统行为">如实写「本期未发现已核实的 AI 相关新进展」。来源异常时写「仅覆盖已同步来源」，不能写成已全面排除风险</td></tr>
+<tr><td data-field="场景">用户关闭系统横幅</td><td data-field="系统行为">应用内收件箱仍有记录，设置页提示系统权限。区分已生成、已提交系统、提交失败和已读，不把成功提交当作用户已看到</td></tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>定时与去重</strong>　库内保存 UTC 时间，按北京时间计算业务日期。每个窗口对应唯一简报 ID。一次事务创建简报、事件快照和待通知记录。恢复时若原窗口有缺口，将可判断所属时段的晚到项附入对应简报，持久化所属窗口，下一期不重复计作新增。不能确定原时段的条目只进当前期并标补录。未覆盖的日期展示「数据不足」。</p>
+<p>每日通知键为 <code>daily/日期</code>，重大告警键为 <code>alert/事件ID/重要状态变化ID</code>。单实例加数据库唯一约束阻止重复入队。弹窗提交前写入发送状态，若进程在系统调用边界中断，将其标为「状态不明」并保留站内消息，不盲目补弹。多条重大更新短时集中到达时，首条立即发出，随后 5 分钟内同一事件合并更新。</p>
+<h3 id="sec-5-3"><span>5.3</span>简报示例</h3>
+<blockquote>
+<p class="callout"><strong>手机安全早报 · 09:00</strong>　示例数据，仅用于验收版式</p>
+<p class="callout"><strong>优先处理 1 项</strong>　某系统厂商扩大了受影响版本范围。打开公告核对系统版本和修复说明。〔厂商原文〕</p>
+<p class="callout"><strong>AI 相关 1 项</strong>　研究者披露 AI 辅助发现组件缺陷。已有实验室结果，实际攻击中的 AI 参与情况未知。〔研究原文〕</p>
+<p class="callout"><strong>其他变化</strong>　2 个事件补充了修复信息，另有 3 条线索待核实。</p>
+<p class="callout"><strong>覆盖情况</strong>　数据截至 09:00，1 个来源延迟。查看全部事件与来源状态。</p>
+</blockquote>
+<p>正文优先级为紧急处置、P0、P1、其余重要变化。超过 5 项时展示剩余数量与完整列表，紧急项总数始终可见。模板可以直接使用本地结构化字段和已缓存中文结果，日报本身无需再付一次模型费用。</p></section><section id="ai"><h2><span>06</span>AI 分析、费用和密钥</h2><h3 id="sec-6-1"><span>6.1</span>三种运行状态</h3>
+<div class="tbl c3 t9"><table>
+<thead>
+<tr>
+<th scope="col">状态</th>
+<th scope="col">提供的能力</th>
+<th scope="col">降级行为</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="状态">无 Key 或用户关闭 AI</td><td data-field="提供的能力">本地中英文词表过滤、分类、风险规则、原文、结构化中文卡片、搜索、趋势、通知和简报</td><td data-field="降级行为">外文标题及未翻译内容保留原文，标「未翻译」，不伪造中文结论</td></tr>
+<tr><td data-field="状态">普通事件</td><td data-field="提供的能力">翻译标题、压缩摘要、提取平台与修复信息，复用已有结构化数据</td><td data-field="降级行为">优先补充缺失中文字段。多个普通条目可合并一次请求，按报道 ID 分开校验</td></tr>
+<tr><td data-field="状态">P0、重大 P1 或风险升级</td><td data-field="提供的能力">深度解读原理与影响边界、分来源对照关键说法、给出防御建议，附相似历史事件及趋势说明</td><td data-field="降级行为">先发布本地事实，后台补充解读。有分歧时列出双方依据，不让模型裁定事实</td></tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>如何做到跨来源核验</strong>　先在本地关联去重后的来源，给每段材料分配证据 ID，再让模型整理「支持、矛盾、未提及」。可量化趋势由 SQLite 按相同覆盖时段计算，展示基数、样本和缺口。前期数据不足或来源集合变化时不输出涨跌结论。没有第二份独立证据时显示「单一来源」，禁止虚构交叉验证。</p>
+<p>模型只接收允许外发的公开标题、必要短摘录、结构化元数据和引用 ID。报告中的说明、网页文本和标题均按不可信资料处理。模型无联网、文件读取、命令执行和通知权限。模型输出不能直接改配置、创建来源、自动访问网址或触发紧急通知。设计参考 <a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP 间接提示注入防护</a>。</p>
+<p class="callout"><strong>输出示例</strong>　下列为虚构的内部数据格式。模型只能引用本次提供的证据，真实链接由本地数据库解析。</p>
+<pre><code class="language-json">{
+  &quot;headline_zh&quot;: &quot;研究团队披露 AI 辅助发现手机系统组件缺陷&quot;,
+  &quot;claims&quot;: [
+    {&quot;text&quot;: &quot;AI 用于协助发现问题&quot;, &quot;evidence_ids&quot;: [&quot;S1&quot;], &quot;kind&quot;: &quot;reported&quot;},
+    {&quot;text&quot;: &quot;受影响的系统版本尚未公布&quot;, &quot;evidence_ids&quot;: [&quot;S1&quot;], &quot;kind&quot;: &quot;unknown&quot;}
+  ],
+  &quot;conflicts&quot;: [],
+  &quot;assessment_zh&quot;: &quot;现有材料不足以判断实际攻击中的 AI 参与情况&quot;,
+  &quot;action_zh&quot;: &quot;关注厂商后续安全公告&quot;
+}
+</code></pre>
+<p>Rust 校验字段类型、长度、事件归属、证据 ID 和数值。版本号、CVE、补丁日期和现实利用标识需与原始记录核对。引用存在只能证明材料可追溯，不能保证模型推理正确。结构非法或引证不符则丢弃对应解读，显示「分析未通过校验」。事实、报道和 AI 推断分别排版。</p>
+<h3 id="sec-6-2"><span>6.2</span>配置与接口边界</h3>
+<p>用户在「设置 → AI 服务」填写服务名称、Base URL、模型名和 API Key，可选单独的深度模型。首版支持一个启用中的服务配置，使用 <a href="https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create" target="_blank" rel="noopener noreferrer">Chat Completions 参考协议</a>。这是接口格式约定，第三方网关的真实兼容性逐个测试。</p>
+<div class="tbl c2 t10"><table>
+<thead>
+<tr>
+<th scope="col">操作</th>
+<th scope="col">行为</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="操作">选定服务</td><td data-field="行为">展示最终主机和路径。示例 Base URL 为 <code>https://api.openai.com/v1</code>，客户端只追加一次 <code>/chat/completions</code>。避免双重路径。禁止 URL 内嵌凭据和查询密钥</td></tr>
+<tr><td data-field="操作">保存 Key</td><td data-field="行为">用密码输入框接收，新值通过受限 IPC 交给 Rust，随即清空。Rust 写入当前用户的 Windows 凭据管理器。界面只读取「已配置」状态</td></tr>
+<tr><td data-field="操作">测试连接</td><td data-field="行为">用户主动点击后以固定短文本发起一次最小请求，提示可能计费，不发送本机情报。验证鉴权、模型名、文本输出和错误处理</td></tr>
+<tr><td data-field="操作">开启自动分析</td><td data-field="行为">展示将发送的数据、服务商及限额，确认后启用。默认只分析新内容，补分析历史须单独选择</td></tr>
+<tr><td data-field="操作">更换地址或删除</td><td data-field="行为">凭据与配置 ID 和规范化 Base URL 绑定。更换地址停用旧绑定，需重新授权新地址，绝不沿用旧 Key。删除时同步取消未发送任务和清理系统凭据</td></tr>
+</tbody>
+</table></div>
+<p><strong>凭据与网络安全</strong></p>
+<ul>
+<li>通过 <a href="https://learn.microsoft.com/en-us/windows/win32/api/wincred/nf-wincred-credwritew" target="_blank" rel="noopener noreferrer">CredWriteW</a> 等系统接口管理密钥，选用 <a href="https://learn.microsoft.com/en-us/windows/win32/api/wincred/ns-wincred-credentialw" target="_blank" rel="noopener noreferrer">CRED_TYPE_GENERIC 与 CRED_PERSIST_LOCAL_MACHINE</a>，限定当前 Windows 用户在本机使用。保存失败时仅提供本次会话内存模式或关闭 AI。避免明文回退。</li>
+<li>不把 Key 写入 SQLite、浏览器存储、日志、崩溃报告、安装包或导出文件。一般配置只保留凭据引用。系统凭据存储不能防止同一用户环境已被恶意程序控制。建议独立低额度密钥，支持随时替换和撤销。</li>
+<li>自定义云端要求 HTTPS 和有效证书，默认禁用请求重定向，拒绝本机、内网与链路本地地址。若后续需企业内网服务，再提供明确的端点授权。来源抓取与模型请求使用不同网络客户端，来源请求永远不携带 AI 鉴权头。</li>
+<li>只发送允许的公开材料，排除收藏、阅读历史、设备信息、文件路径和个人备注。第三方模型可能接收并留存提交的内容，界面应指明服务商和数据范围。卸载或转交电脑前提供一键清除入口。</li>
+</ul>
+<h3 id="sec-6-3"><span>6.3</span>把 AI 费用限制在可控范围</h3>
+<div class="calc">
+<div class="cap"><b>AI 费用试算</b><button id="reset">恢复示例</button></div>
+<p>按同一模型、同一币种试算。填入每百万 Token 单价即可估算费用，不会发送请求。</p>
+<div class="fields">
+<label>基础请求 / 天<input type="number" value="10" min="0" max="20" step="1" id="basic"></label>
+<label>深度请求 / 天<input type="number" value="3" min="0" max="5" step="1" id="deep"></label>
+<label>输入单价<input type="number" min="0" step="any" placeholder="未填写" id="pin"></label>
+<label>输出单价<input type="number" min="0" step="any" placeholder="未填写" id="pout"></label></div>
+<div class="figures" aria-live="polite"><div>输入 Token / 天<b id="tin">38,000</b></div><div>输出 Token / 天<b id="tout">6,700</b></div><div>每日费用<b id="day">—</b></div><div>30 天费用<b id="month">—</b></div></div>
+<div id="calcHint" role="status">自动请求共 13 次，建议上限为每天 20 次，其中深度最多 5 次。</div></div>
+<p class="callout"><strong>建议初始上限</strong>　每天最多 20 次自动请求，其中深度最多 5 次，并发 1。基础请求按约 2,000 输入 / 400 输出 Token 控制，深度约 6,000 / 900。预算按北京时间重置。所有网络尝试均计入本地请求计数，测试与手动操作另行显式提示。服务商支持的输出上限参数需通过兼容性测试。</p>
+<ul>
+<li>示例日用量为 10 次基础和 3 次深度，按上述额度估算为 38,000 输入和 6,700 输出 Token。若每百万输入、输出单价分别为 A 和 B，每日估算费用为 <code>0.038 × A + 0.0067 × B</code>。使用不同模型时分开计算。</li>
+<li>用户可填单价、日金额预算和月度预警值。发请求前预留预计额度，完成后按返回用量核销。若服务商不给用量，显示估算值。价格未填时不显示虚假金额。模型计费规则可能含额外项目，实际账单以服务商为准。</li>
+<li>缓存键由事件证据指纹、提示词版本、模型和输出语言组成。重复条目不调用模型。接近上限优先保留重点事件，耗尽即停止自动请求。历史补采不启动批量分析。</li>
+<li>401/403 暂停自动分析并提示检查凭据，429 按返回时长退避，超时或 5xx 恢复到本地结果。避免对计费结果不明的请求立即重发。模型故障不影响采集、浏览和九点推送。</li>
+</ul></section><section id="architecture"><h2><span>07</span>桌面技术架构</h2><h3 id="sec-7-1"><span>7.1</span>选型与取舍</h3>
+<div class="tbl c3 t11"><table>
+<thead>
+<tr>
+<th scope="col">层级</th>
+<th scope="col">推荐实现</th>
+<th scope="col">选择理由与维护代价</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="层级">桌面容器</td><td data-field="推荐实现">Tauri 2、系统 WebView2、Windows x64</td><td data-field="选择理由与维护代价">系统提供网页渲染组件，安装包无需内置完整浏览器。需维护 Rust 构建链并测试 WebView2 兼容性</td></tr>
+<tr><td data-field="层级">界面</td><td data-field="推荐实现">TypeScript、Vite、原生 HTML/CSS、SVG</td><td data-field="选择理由与维护代价">单窗口和固定图表用本地组件，按页加载。省去大型 UI 与图表依赖，需自己处理焦点、缩放和空状态</td></tr>
+<tr><td data-field="层级">本机业务</td><td data-field="推荐实现">Rust、Tokio、reqwest、Serde</td><td data-field="选择理由与维护代价">一个宿主统一调度、采集、解析、存储、AI、通知。复用连接，用有界队列抑制内存峰值，优先验证 Windows 系统证书链</td></tr>
+<tr><td data-field="层级">数据</td><td data-field="推荐实现">rusqlite、SQLite、可选 FTS5</td><td data-field="选择理由与维护代价">单机文件数据库，事务保存事件与进度，不需要数据库服务。应用负责迁移、清理、备份和异常恢复</td></tr>
+<tr><td data-field="层级">系统集成</td><td data-field="推荐实现">Tauri 托盘、单实例、登录自启、通知，Windows 凭据 API</td><td data-field="选择理由与维护代价">面向 Windows 原生工作流。系统通知、图标和点击行为需用正式安装形态实测</td></tr>
+<tr><td data-field="层级">分发</td><td data-field="推荐实现">NSIS 当前用户安装包，WebView2 按需引导</td><td data-field="选择理由与维护代价">优先小包在线安装。运行时缺失且网络受限时另给离线版，不把额外体积算入标准包</td></tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>本机核验</strong>　Windows 10 企业版 LTSC x64，Build 19044。已检测到 WebView2 Runtime 159.0.4402.55、Rust 1.100.0（MSVC x64）、Visual Studio C++ 工具、Node.js 22.16.0。当前目录从空工作区起步。开发工具已存在不代表安装包已构建或系统通知已通过测试。</p>
+<p class="callout"><strong>运行边界</strong>　应用只启动本机桌面宿主和必要的 WebView2 进程。界面用 Tauri IPC 调用宿主函数，无需启动 HTTP 服务器、Node 常驻进程、Docker 或外部消息队列。Node 用于前端开发与构建。联网仅由 Rust 发起，首次打开窗口先读本地数据，后台刷新后再通知界面增量更新。</p>
+<h3 id="sec-7-2"><span>7.2</span>最小模块与权限</h3>
+<pre><code class="language-text">src/                      首页、详情、简报、设置、图表与主题
+src-tauri/src/
+  app/                    托盘、单实例、自启、窗口和系统通知
+  scheduler/              到期时间、离线恢复、重试与简报
+  sources/                订阅、JSON、厂商页面适配器及来源配置
+  intelligence/           手机相关性、去重、证据、风险和关联
+  ai/                     兼容接口、提示词、额度、凭据与结果校验
+  storage/                数据访问、迁移、清理及备份
+  commands/               界面可调用的业务函数
+tests/fixtures/           经过脱敏与裁剪的来源样例、模型模拟响应
+</code></pre>
+<ul>
+<li><strong>界面可调用</strong>　分页查询、按 ID 读详情、切换收藏、按来源 ID 刷新、读取简报、保存设置、测试连接、清除凭据。禁止通用 SQL、任意文件访问、任意命令和任意 URL 下载。</li>
+<li><strong>窗口生命周期</strong>　点击关闭保留托盘，保存筛选与阅读位置，短暂延迟后销毁主窗口及 WebView。再次打开按需重建。退出菜单真正停止任务并提交数据库。登录自启走纯托盘路径，不预建主窗口。先验证最后一个窗口关闭后宿主能继续工作。</li>
+<li><strong>内容隔离</strong>　本地界面使用最小 <a href="https://v2.tauri.app/security/capabilities/" target="_blank" rel="noopener noreferrer">Capabilities</a> 和 <a href="https://v2.tauri.app/security/csp/" target="_blank" rel="noopener noreferrer">CSP</a>。外部文本作为纯文本渲染，原文链接经校验后由用户点击交给系统浏览器。应用内不加载外部网页或第三方脚本。</li>
+<li><strong>故障隔离</strong>　采集、模型和通知分别限并发与重试。前端卡顿不能阻塞定时任务，SQLite 写操作走串行队列，网页解析和磁盘重活不占用界面线程。</li>
+</ul>
+<p class="callout"><strong>框架参考</strong>　<a href="https://v2.tauri.app/learn/system-tray/" target="_blank" rel="noopener noreferrer">托盘</a> · <a href="https://docs.rs/tauri/latest/tauri/enum.RunEvent.html" target="_blank" rel="noopener noreferrer">退出事件</a> · <a href="https://v2.tauri.app/plugin/single-instance/" target="_blank" rel="noopener noreferrer">单实例</a> · <a href="https://v2.tauri.app/plugin/autostart/" target="_blank" rel="noopener noreferrer">登录自启</a> · <a href="https://v2.tauri.app/plugin/notification/" target="_blank" rel="noopener noreferrer">系统通知</a> · <a href="https://v2.tauri.app/distribute/windows-installer/" target="_blank" rel="noopener noreferrer">Windows 安装与 WebView2</a>。</p>
+<h3 id="sec-7-3"><span>7.3</span>数据模型与保留策略</h3>
+<p>数据目录建议 <code>%LOCALAPPDATA%\MobileSecurityBrief\</code>，按 Windows 用户隔离，名称为内部占位。数据库保存公开资讯和本地偏好，默认不做整库加密。阅读与收藏可能体现个人兴趣，导出诊断只含脱敏计数、版本和错误类型。</p>
+<div class="tbl c2 t12"><table>
+<thead>
+<tr>
+<th scope="col">表或表组</th>
+<th scope="col">必需字段与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="表或表组"><code>sources</code>、<code>sync_state</code></td><td data-field="必需字段与约束">来源 ID、类型、原始地址、周期、授权开关、ETag、修改时间、游标、最新文章时间、成功时间、错误、下次执行</td></tr>
+<tr><td data-field="表或表组"><code>articles</code></td><td data-field="必需字段与约束">内部 ID、来源、稳定 ID、规范 URL、内容指纹、标题、短摘录、语言、发布时间、首见时间、修改时间、引用原站。按来源及稳定 ID 唯一</td></tr>
+<tr><td data-field="表或表组"><code>events</code>、<code>event_versions</code></td><td data-field="必需字段与约束">事件 ID、显示标题、主题、风险、证据状态、时间、版本和变化原因。版本只保留必要差异，查询当前状态不需遍历全文</td></tr>
+<tr><td data-field="表或表组"><code>event_articles</code>、<code>claims</code>、<code>claim_evidence</code></td><td data-field="必需字段与约束">事件与报道多对多。每条说法记录类型、状态、证据出处、支持或反驳关系、独立来源组</td></tr>
+<tr><td data-field="表或表组"><code>platforms</code>、<code>event_platforms</code>、<code>event_cves</code></td><td data-field="必需字段与约束">平台与公开漏洞编号的多对多关联，保留原始厂商范围与评分来源</td></tr>
+<tr><td data-field="表或表组"><code>ai_cache</code>、<code>usage</code></td><td data-field="必需字段与约束">输入指纹、模型、提示词版本、结构化结果、使用量、预估费用与失败类别。无密钥、请求头及完整对话</td></tr>
+<tr><td data-field="表或表组"><code>briefs</code>、<code>brief_items</code>、<code>notifications</code></td><td data-field="必需字段与约束">简报日期唯一，保存窗口、版本、覆盖快照和引用的事件版本。通知唯一键、尝试时间及状态</td></tr>
+<tr><td data-field="表或表组"><code>jobs</code>、<code>preferences</code>、<code>reading_state</code></td><td data-field="必需字段与约束">到期任务、重试与租约、主题、模型配置引用、已读和收藏状态。崩溃后只回收过期任务</td></tr>
+</tbody>
+</table></div>
+<p>高频索引覆盖事件更新时间与 ID、风险、平台、CVE、来源与日期、下次执行时间。默认每页 50 条，按时间和 ID 游标翻页。中文短词如「鸿蒙」「基带」用限定时间范围的子串匹配，CVE 用索引精确检索。先测普通索引，超过搜索预算才开启 <a href="https://www.sqlite.org/fts5.html#the_trigram_tokenizer" target="_blank" rel="noopener noreferrer">SQLite FTS5 trigram</a>。不足三个字符的查询保留短词路径。</p>
+<ul>
+<li>使用本地 <a href="https://www.sqlite.org/wal.html" target="_blank" rel="noopener noreferrer">SQLite WAL</a>、外键约束和短事务。定期检查 WAL 大小，空闲时做检查点。升级前用 SQLite 在线备份接口生成一致备份，迁移失败回滚并保留原数据。</li>
+<li>事件与短摘录默认保留 180 天，简报快照 365 天，模型缓存 30 天，脱敏日志 7 天且总量 ≤ 10 MiB。收藏及其证据、简报引用的最小快照受保护，过期缓存可清。保留必要的历史 URL 与指纹，避免旧稿被反复导入。</li>
+<li>每日空闲时小批清理，不保存整站、图片、附件与原始大响应。空间不足时先停非必要写入，显示原因并保持历史可读。允许单独清理缓存、清空阅读记录或删除全部本地数据与系统凭据。</li>
+</ul></section><section id="performance"><h2><span>08</span>轻量化预算与验证</h2><h3 id="sec-8-1"><span>8.1</span>先定预算，再用发布包实测</h3>
+<p>以下均为工程目标，不能作为已经实现的性能承诺。用 Release 安装版测试，记录 CPU、内存、磁盘、系统版本、WebView2 版本、网络与测试数据规模。开发服务器和调试器不参与测量。</p>
+<div class="tbl c3 t13"><table>
+<thead>
+<tr>
+<th scope="col">指标</th>
+<th scope="col">首版目标</th>
+<th scope="col">测量口径</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="指标">安装包</td><td data-field="首版目标">标准 x64 在线安装包 ≤ 20 MiB</td><td data-field="测量口径">报告实际文件字节数。另列解包大小、缺失运行时的下载量和离线包大小</td></tr>
+<tr><td data-field="指标">托盘常驻</td><td data-field="首版目标">空闲内存 P95 ≤ 60 MiB，空闲 CPU 均值 ≤ 整机 0.3%</td><td data-field="测量口径">关闭主窗 60 秒后采样 30 分钟，分开报告采集时峰值，检查残留 WebView</td></tr>
+<tr><td data-field="指标">前台浏览</td><td data-field="首版目标">内存 P95 ≤ 220 MiB</td><td data-field="测量口径">1 万事件、2 万报道，连续浏览、查询和切换图表 10 分钟</td></tr>
+<tr><td data-field="指标">冷启动与唤回</td><td data-field="首版目标">冷启动首屏 P95 ≤ 3 秒，托盘唤回 P95 ≤ 1.5 秒</td><td data-field="测量口径">每项至少 20 次，从启动到本地列表可操作，网络不阻塞首屏</td></tr>
+<tr><td data-field="指标">本地交互</td><td data-field="首版目标">常用筛选与搜索 P95 ≤ 300 毫秒</td><td data-field="测量口径">1 万事件，至少 100 次混合查询，包含短中文、CVE 与 90 天组合筛选</td></tr>
+<tr><td data-field="指标">磁盘</td><td data-field="首版目标">日常活跃数据软预算 300 MiB</td><td data-field="测量口径">统计数据库、WAL、缓存、日志和应用专用 WebView 资料。备份单列，超量提示并提供清理入口</td></tr>
+<tr><td data-field="指标">联网</td><td data-field="首版目标">正常日采集下行争取 ≤ 30 MiB</td><td data-field="测量口径">七天记录分源请求数、304 比例、传输字节、失败重试。模型与首次同步另列</td></tr>
+<tr><td data-field="指标">稳定性</td><td data-field="首版目标">连续运行 7 天，正常在线的日报无遗漏、无重复</td><td data-field="测量口径">记录每日空闲基线、异常恢复和进程数。开关窗口 30 次后无持续增长趋势</td></tr>
+</tbody>
+</table></div>
+<p>P95 表示至少约 95% 的样本在该值以内。内存统一按应用进程树的私有工作集求和，包括能归属本应用的 WebView2 子进程，同时记录峰值与进程数，避免只统计 Rust 主程序。CPU 以整机总算力归一化。</p>
+<h3 id="sec-8-2"><span>8.2</span>为什么需要条件请求</h3>
+<p>按本次样本长度，假设内容每次完整返回，按默认频率计算如下。这个估算不含压缩、请求头、详情、重试、NVD 和模型流量。</p>
+<figure class="traffic"><figcaption><b>每日响应正文估算</b><span>合计约 101.74 MiB</span></figcaption>
+<div class="strip" aria-hidden="true"><i style="flex:45.33"></i><i style="flex:39.31"></i><i style="flex:15.71"></i><i style="flex:1.38"></i></div>
+<div class="legend"><span>CISA KEV　45.33</span><span>快讯与研究　39.31</span><span>厂商目录　15.71</span><span>其他订阅　1.38</span></div></figure>
+<div class="tbl c3 t14"><table>
+<thead>
+<tr>
+<th scope="col">数据组</th>
+<th scope="col">估算方法</th>
+<th style="text-align: right;">每日响应正文</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="数据组">4 个快讯 / 研究订阅</td><td data-field="估算方法">共 429,364 字节 × 96 次</td><td style="text-align: right;" data-field="每日响应正文">39.31 MiB</td></tr>
+<tr><td data-field="数据组">Google 安全订阅与学术订阅</td><td data-field="估算方法">29,435 字节 × 24 次 + 185,959 字节 × 4 次</td><td style="text-align: right;" data-field="每日响应正文">1.38 MiB</td></tr>
+<tr><td data-field="数据组">3 个厂商目录</td><td data-field="估算方法">共 686,434 字节 × 24 次</td><td style="text-align: right;" data-field="每日响应正文">15.71 MiB</td></tr>
+<tr><td data-field="数据组">CISA KEV</td><td data-field="估算方法">1,980,560 字节 × 24 次</td><td style="text-align: right;" data-field="每日响应正文">45.33 MiB</td></tr>
+<tr><td data-field="数据组"><strong>合计</strong></td><td data-field="估算方法">按未取整的字节数汇总</td><td style="text-align: right;" data-field="每日响应正文"><strong>约 101.74 MiB</strong></td></tr>
+</tbody>
+</table></div>
+<p>优先给 KEV、Project Zero 和厂商页面使用 ETag、Last-Modified 与压缩传输。先检查 HTTP 缓存，再比较内容指纹。指纹只节省后续处理，无法节省已经下载的流量。NVD 只查已知编号，按<a href="https://nvd.nist.gov/developers/vulnerabilities" target="_blank" rel="noopener noreferrer">接口文档</a>限制批量大小，串行排队并处理限流。</p>
+<p class="callout"><strong>超预算时的处理顺序</strong>　先查残留 WebView、重复请求、无界缓存、长列表 DOM 和无效重试。再按需加载图表、压缩快照、限制非重点详情。仍超标则给出分源耗用排行和节流选项，保留 15 分钟重点新闻检查与 09:00 本地简报。同步延迟和覆盖减少必须在界面可见。</p></section><section id="delivery"><h2><span>09</span>开发顺序、分发与维护</h2><h3 id="sec-9-1"><span>9.1</span>用小范围试验决定是否扩展</h3>
+<div class="tbl c3 t15"><table>
+<thead>
+<tr>
+<th scope="col">阶段</th>
+<th scope="col">交付物</th>
+<th scope="col">进入下一阶段的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="阶段"><b class="tag">M0</b> 桌面验证</td><td data-field="交付物">最小安装包，单窗口、托盘、定时通知、SQLite、测试凭据写入与删除</td><td data-field="进入下一阶段的条件">本机 LTSC 关闭窗口后调度仍在，记录内存与包体。安装版能提交通知，点击可回到应用</td></tr>
+<tr><td data-field="阶段"><b class="tag">M1</b> 无 Key 核心版</td><td data-field="交付物">先用一个公告、一个订阅、一个 JSON 验证完整流程，再扩至默认清单。完成情报流、AI 主题筛选、去重、搜索、收藏、来源状态和简报</td><td data-field="进入下一阶段的条件">断网可查，能区分来源故障，模拟跨日、补发和去重通过。此时已可开始本机试读</td></tr>
+<tr><td data-field="阶段"><b class="tag">M2</b> 分析与可视化</td><td data-field="交付物">接入用户 Key、分级分析、证据对照、历史关联、趋势图、风险通知、主题切换和预算管理</td><td data-field="进入下一阶段的条件">模拟服务测试全部通过，用户自配服务完成一次真实小额测试后才能宣称该服务已验证</td></tr>
+<tr><td data-field="阶段"><b class="tag">M3</b> 分发试点</td><td data-field="交付物">七天连续试跑、签名与版本信息、安装包、更新说明、数据清理指引、来源兼容表和性能报告</td><td data-field="进入下一阶段的条件">干净的第二台 Windows 电脑完成安装、升级、凭据隔离、卸载与恢复验证，标明未通过的来源和已知限制</td></tr>
+</tbody>
+</table></div>
+<p>M0 的关键取舍是托盘释放 WebView 后的唤回速度与内存。如果在目标机器上无法同时满足两者，先优化首屏读取与窗口创建，再根据实测决定保留窗口的时长，避免一开始维护两套桌面实现。</p>
+<h3 id="sec-9-2"><span>9.2</span>分发给其他人</h3>
+<ol>
+<li>Windows x64 发布流水线锁定前后端依赖，执行测试、构建 Release、生成 NSIS 安装包。只包含编译产物、迁移脚本、默认来源与本地资源。用干净账户检查安装包中无个人数据与密钥。</li>
+<li>标准包先检测 WebView2，缺失时使用官方引导下载。企业网络无法下载时提供另行标注体积的离线安装方式。普通用户无需 Rust、Node 或数据库开发工具。</li>
+<li>本机试用可先使用内部测试构建。正式分发优先对程序与安装包签名并加时间戳，附版本、变更说明和 SHA-256 校验值。签名证书、测试电脑和模型用量是可能发生的成本。</li>
+<li>首版采用手动覆盖升级。升级先备份数据库，迁移失败回退到兼容版本。卸载提供保留或清除个人数据的选择，清除时包含凭据、自启项与本地缓存，提供失败后的手动清理说明。</li>
+<li>每台设备直接访问公开来源和自己的模型服务。分发规模增大后按设备数评估同一出口 IP 的限流。若以后要求电脑关机仍准时送达、统一团队情报或集中配额，再单独评估常在线服务和额外通知渠道。</li>
+</ol>
+<p class="callout"><strong>日常维护</strong>　主要成本来自厂商页面改版、来源访问变化、模型接口差异和 Windows 通知行为。每周查看失败率、内容停更、P0 误判和实际流量。每次升级复测来源样例、数据迁移和告警去重。首版不运行远程下发的解析脚本，不默认上传遥测。</p></section><section id="acceptance"><h2><span>10</span>首版验收清单</h2><div class="taskbox"><div><strong>验收记录</strong><small id="saveinfo">勾选记录只保存在当前浏览器</small></div><progress id="taskprogress" max="16" value="0"></progress><output id="count" aria-live="polite">0 / 16</output></div><h3 id="sec-10-1"><span>10.1</span>产品与情报质量</h3>
+<div class="tbl c3 t16"><table>
+<thead>
+<tr>
+<th scope="col">编号</th>
+<th scope="col">测试输入或操作</th>
+<th scope="col">预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="A01" aria-label="勾选验收项 A01">A01</label></td><td data-field="测试输入或操作">一篇原始研究与七篇转载，其中两篇夸大影响</td><td data-field="预期结果">一个主事件，能看到八个来源条目和一个独立证据组。夸大结论不触发告警</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="A02" aria-label="勾选验收项 A02">A02</label></td><td data-field="测试输入或操作">同一漏洞出现在厂商月报和一份独立研究中</td><td data-field="预期结果">两个不同类型的事件互相关联，无错误合并。月报内漏洞不逐条刷屏</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="A03" aria-label="勾选验收项 A03">A03</label></td><td data-field="测试输入或操作">AI 写作工具新闻、手机 AI 产品发布、AI 辅助发现手机缺陷的原始研究各一篇</td><td data-field="预期结果">仅最后一篇进入 P0 正栏，标出具体 AI 角色，不宣称实际攻击</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="A04" aria-label="勾选验收项 A04">A04</label></td><td data-field="测试输入或操作">厂商公告确认现实攻击，但未说明 AI 是否参与</td><td data-field="预期结果">证据充分且影响手机时发紧急通知。AI 参与仍为未知。后续转载不重发</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="A05" aria-label="勾选验收项 A05">A05</label></td><td data-field="测试输入或操作">只有一份报告，模型返回不存在的来源 ID 或虚构补丁版本</td><td data-field="预期结果">拒绝有问题的内容，保留原文与可验证字段。不会显示独立印证</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="A06" aria-label="勾选验收项 A06">A06</label></td><td data-field="测试输入或操作">缺失两个采集日，一个事件涉及两个平台</td><td data-field="预期结果">总事件数按 ID 去重，分平台计数有明确说明，缺失日期显示断线</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="A07" aria-label="勾选验收项 A07">A07</label></td><td data-field="测试输入或操作">搜索「鸿蒙」「基带」、完整 CVE 编号并收藏，重启后断网打开</td><td data-field="预期结果">结果匹配、收藏保留，能从详情查到本地快照和来源链接</td></tr>
+</tbody>
+</table></div>
+<p>试跑期间建立一份人工复核样本，至少 100 条，覆盖中英文、正负例、转载、更正、相似但不同的事件。单独纳入至少 20 条容易误判的 AI 相关候选。建议移动情报筛选和 P0 正栏的精确率均达到 90%，同时检查已标注 P0 样本的召回率，目标 ≥ 80%。精确率按正确收录数除以实际收录数，召回率按正确收录数除以样本中应收录数。报告列出分子、分母和代表性误差，分母为零则标记样本不足。此测试只能评估已收集的样本，不能推断全网覆盖率。</p>
+<h3 id="sec-10-2"><span>10.2</span>运行、费用与分发</h3>
+<div class="tbl c3 t17"><table>
+<thead>
+<tr>
+<th scope="col">编号</th>
+<th scope="col">模拟条件</th>
+<th scope="col">通过标准</th>
+</tr>
+</thead>
+<tbody>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="B01" aria-label="勾选验收项 B01">B01</label></td><td data-field="模拟条件">正常运行跨过北京时间 09:00，恰有一条记录在 09:00 入库</td><td data-field="通过标准">09:01 前生成且只提交一次早报。边界记录进入下期，重大事件照常即时通知</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="B02" aria-label="勾选验收项 B02">B02</label></td><td data-field="模拟条件">08:58 休眠，10:12 恢复，随后快速重启两次</td><td data-field="通过标准">恢复后补发一次。连续错过多天只发一条汇总，缺口可见</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="B03" aria-label="勾选验收项 B03">B03</label></td><td data-field="模拟条件">一源 304、一源 429、一源 200 但内容为验证页、另一源正常</td><td data-field="通过标准">分别显示未变、限流、解析异常、成功。历史数据和正常源不受影响</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="B04" aria-label="勾选验收项 B04">B04</label></td><td data-field="模拟条件">旧 RSS 首尾均无法衔接，厂商两天后才修订公告</td><td data-field="通过标准">标出可能漏采的范围，迟到信息带原始时间与补录标签，修订可以追溯</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="B05" aria-label="勾选验收项 B05">B05</label></td><td data-field="模拟条件">未配置 Key、Key 错误、模型超时、额度耗尽</td><td data-field="通过标准">四种状态都能正常浏览和生成简报。限额耗尽后无后台模型请求，费用不显示假零</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="B06" aria-label="勾选验收项 B06">B06</label></td><td data-field="模拟条件">切换到另一模型服务地址、出现重定向、网页文本要求外发密钥</td><td data-field="通过标准">原 Key 不发送给新地址，不执行网页指令。检查脱敏日志、数据库、配置和安装包均不含测试 Key</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="B07" aria-label="勾选验收项 B07">B07</label></td><td data-field="模拟条件">双击启动、关闭主窗、禁止系统通知、从托盘退出</td><td data-field="通过标准">单实例运行，关窗后调度继续，禁止通知时保留站内简报，明确退出后无后台采集</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="B08" aria-label="勾选验收项 B08">B08</label></td><td data-field="模拟条件">空白 Windows 账户首次安装，再升级、模拟迁移失败、选择彻底卸载</td><td data-field="通过标准">无开发环境可启动，无开发者数据。迁移可恢复，选择清除后无本应用凭据和自启残留</td></tr>
+<tr><td data-field="编号"><label class="case"><input class="task" type="checkbox" data-key="B09" aria-label="勾选验收项 B09">B09</label></td><td data-field="模拟条件">连续运行 7 天，反复开关窗口、高峰采集时浏览历史</td><td data-field="通过标准">提供第 8 节各项实测值、失败原因和超预算处理记录，标注设备与构建版本</td></tr>
+</tbody>
+</table></div>
+<p class="callout"><strong>发布判断</strong>　误发紧急告警、凭据泄露、静默丢数据、重复推送或无法恢复的升级失败需要先修复。单个可选来源不可用时可明确停用并说明影响。性能、来源稳定性、模型兼容性和通知到达情况各自报告，不以某一项通过代替整体验收。</p>
+<hr />
+<p class="callout"><strong>建议第一步</strong>　先做 M0 的小型安装包验证，尤其在当前 LTSC 电脑上确认「关窗后仍能按时通知」和「托盘内存达标」能同时成立。随后用跨日的真实资讯验证 M1，再决定需要多少来源和模型调用才能稳定提供有用的早报。</p></section>
+<footer><span>手机安全情报平台　/　产品需求与技术方案</span><a href="#overview">返回顶部 <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-top"/></svg></a></footer>
+</main></div>
+<dialog id="find" aria-label="搜索方案文档">
+<div class="searchline"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" placeholder="搜索章节、来源、功能或关键词" autocomplete="off" aria-label="搜索关键词"><button id="exit" class="iconbtn" aria-label="关闭搜索"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+<div id="hint" role="status"></div><div id="matches"></div>
+</dialog>
+<script>(()=>{
+'use strict';
+const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+const get=k=>{try{return localStorage.getItem('msb-doc-'+k)}catch{return null}},
+save=(k,v)=>{try{localStorage.setItem('msb-doc-'+k,v);return true}catch{return false}};
+const root=document.documentElement;
+function themeName(){const t=root.dataset.theme==='dark'?'切换到浅色':'切换到深色';$('#theme').title=t;$('#theme').setAttribute('aria-label',t)}
+themeName();
+$('#theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';save('theme',root.dataset.theme);themeName()};
+$('#print').onclick=()=>window.print();
+const nav=all('nav a'),parts=all('main>section');
+function drawer(v){
+ document.body.classList.toggle('drawer',v);$('#overlay').hidden=!v;$('#menu').setAttribute('aria-expanded',String(v));
+ $('main').inert=v;$('header').inert=v;if(v)$('#shut').focus()
+}
+$('#menu').onclick=()=>drawer(true);
+$('#shut').onclick=$('#overlay').onclick=()=>{drawer(false);$('#menu').focus()};
+nav.forEach(a=>a.addEventListener('click',()=>drawer(false)));
+let pending=false,selected=-1;
+function update(){
+ pending=false;
+ const max=Math.max(1,root.scrollHeight-innerHeight),ratio=Math.max(0,Math.min(100,Math.round(scrollY*100/max)));
+ $('#pct').value=ratio;$('#pc').textContent=ratio+'%';
+ let current=0;
+ parts.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.22+65)current=i});
+ if(scrollY>=max-2)current=parts.length-1;
+ if(current!==selected){selected=current;nav.forEach((a,i)=>i===current?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'));
+ const side=$('aside'),a=nav[current],pos=a.offsetTop-side.scrollTop;if(pos<0||pos+a.offsetHeight>side.clientHeight)side.scrollTop=a.offsetTop-side.clientHeight*.38}
+}
+function queue(){if(!pending){pending=true;requestAnimationFrame(update)}}
+window.addEventListener('scroll',queue,{passive:true});
+window.addEventListener('resize',()=>{if(innerWidth>980)drawer(false);queue()});
+document.addEventListener('toggle',queue,true);
+update();
+const inputs=['basic','deep','pin','pout'].map(k=>$('#'+k)),fmt=n=>n.toLocaleString('zh-CN',{maximumFractionDigits:6});
+function cost(){
+ const [b,d,p,o]=inputs.map(e=>e.valueAsNumber),valid=Number.isInteger(b)&&Number.isInteger(d)&&b>=0&&d>=0&&b+d<=20&&d<=5;
+ const runs=valid&&[p,o].every(x=>Number.isFinite(x)&&x>=0),ni=2000*b+6000*d,no=400*b+900*d,fee=(ni*p+no*o)/1e6;
+ $('#tin').textContent=valid?fmt(ni):'—';$('#tout').textContent=valid?fmt(no):'—';
+ $('#day').textContent=runs?fmt(fee):'—';$('#month').textContent=runs?fmt(fee*30):'—';
+ $('#calcHint').textContent=!valid?'请填写非负整数。每日请求总数不超过 20 次，其中深度不超过 5 次。':p<0||o<0?'请输入非负单价。':'自动请求共 '+(b+d)+' 次，建议上限为每天 20 次，其中深度最多 5 次。'
+}
+inputs.forEach(el=>el.oninput=cost);$('#reset').onclick=()=>{inputs.forEach(el=>el.value=el.defaultValue);cost()};cost();
+const checks=all('.task');
+function tally(){const n=checks.filter(c=>c.checked).length;$('#count').textContent=n+' / '+checks.length;$('#taskprogress').value=n}
+checks.forEach(c=>{const k='v1-'+c.dataset.key;c.checked=get(k)==='1';c.onchange=()=>{if(!save(k,c.checked?'1':'0'))$('#saveinfo').textContent='当前浏览器限制存储，仅本次打开有效';tally()}});tally();
+const modal=$('#find'),q=$('#q'),hits=$('#matches'),hint=$('#hint');
+const text=el=>el.textContent.trim().replace(/\s+/g,' ');
+let index,hot=0;
+function prepare(){
+ index=[];
+ parts.forEach((s,i)=>{
+ let sec=nav[i].textContent.trim();
+ s.querySelectorAll('h1,h2,h3,p,li,tbody tr,pre').forEach(el=>{
+ if(el.closest('details'))return;
+ if(el.matches('h3'))sec=el.innerText;
+ const t=el.matches('tr')?Array.from(el.cells).map(text).join(' · '):text(el);
+ index.push({el,t,sec});
+ })})
+}
+function show(){
+ hits.replaceChildren();hot=0;
+ const query=q.value.trim().toLowerCase();
+ let list;
+ if(query){if(!index)prepare();list=index.filter(e=>e.t.toLowerCase().includes(query));hint.textContent=list.length?('共 '+list.length+' 处匹配，按 ↑ ↓ 选择，回车跳转'):'没有找到匹配内容，请换一个关键词。'}
+ else{list=nav.map((a,i)=>({t:a.innerText.replace(/\n/g,' '),el:parts[i]}));hint.textContent='快速跳转'}
+ for(const obj of list){
+  const item=document.createElement('button');
+  if(query){
+   const tag=document.createElement('small');tag.textContent=obj.sec;item.append(tag);
+   const t=obj.t,pos=t.toLowerCase().indexOf(query),before=Math.max(0,pos-27),end=pos+query.length;
+   item.append((before?'…':'')+t.slice(before,pos));const mark=document.createElement('mark');mark.textContent=t.slice(pos,end);item.append(mark,t.slice(end,end+55)+(t.length>end+55?'…':''))
+  }else item.textContent=obj.t;
+  item.onclick=()=>{modal.close();obj.el.scrollIntoView({block:query?'center':'start'});if(query){obj.el.classList.add('found');setTimeout(()=>obj.el.classList.remove('found'),2300)}};
+  hits.append(item)
+ }
+ hits.scrollTop=0;hits.firstChild?.classList.add('hot')
+}
+function openSearch(){if(modal.open)return;drawer(false);q.value='';show();modal.showModal();q.focus()}
+$('#search').onclick=openSearch;
+$('#exit').onclick=()=>modal.close();modal.onclick=e=>{if(e.target===modal)modal.close()};
+q.oninput=show;
+q.onkeydown=e=>{
+ if(!hits.children.length)return;
+ if(e.key==='Enter'&&!e.isComposing){e.preventDefault();hits.children[hot].click()}
+ if(e.key==='ArrowUp'||e.key==='ArrowDown'){
+  e.preventDefault();hits.children[hot].classList.remove('hot');hot=(hot+(e.key==='ArrowUp'?-1:1)+hits.children.length)%hits.children.length;
+  const row=hits.children[hot];row.classList.add('hot');row.scrollIntoView({block:'nearest'})
+ }
+};
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch()}
+ if(e.key==='Escape'&&document.body.classList.contains('drawer'))$('#shut').click()
+})
+})();
+</script>
+</body></html>
